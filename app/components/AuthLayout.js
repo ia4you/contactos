@@ -5,14 +5,14 @@ function estiloPestana(activa) {
   return {
     flex: 1,
     textAlign: "center",
-    padding: "0 0 16px",
+    padding: "11px 0",
     fontFamily: "var(--font-body)",
     fontSize: 14,
-    letterSpacing: "0.04em",
+    fontWeight: activa ? 700 : 600,
     textDecoration: "none",
-    color: activa ? "var(--gold)" : "var(--text-secondary)",
-    borderBottom: activa ? "2px solid var(--gold)" : "2px solid transparent",
-    marginBottom: -1,
+    borderRadius: "var(--r-pill)",
+    color: activa ? "var(--bg)" : "var(--text-secondary)",
+    background: activa ? "var(--text)" : "transparent",
   };
 }
 
@@ -32,7 +32,7 @@ export function AuthLayout({ activo, children }) {
       <div className="auth-layout__form">
         <div style={{ width: "100%", maxWidth: 420 }}>
           {activo && (
-            <div style={{ display: "flex", borderBottom: "1px solid var(--rule)", marginBottom: 40 }}>
+            <div style={{ display: "flex", gap: 4, padding: 4, border: "1px solid var(--line-strong)", borderRadius: "var(--r-pill)", marginBottom: 40 }}>
               <Link href="/login" style={estiloPestana(activo === "login")}>
                 Acceder
               </Link>

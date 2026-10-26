@@ -313,7 +313,7 @@ function TarjetaPerfil({ perfil }) {
         display: "block",
         aspectRatio: "3 / 4",
         overflow: "hidden",
-        border: "1px solid var(--rule)",
+        border: "1px solid var(--line)", borderRadius: "var(--r-card)", overflow: "hidden",
         textDecoration: "none",
       }}
     >

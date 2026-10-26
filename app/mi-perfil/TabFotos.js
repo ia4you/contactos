@@ -159,7 +159,8 @@ export function TabFotos({ usuarioId, fotos, setFotos }) {
                   position: "relative",
                   aspectRatio: "1 / 1",
                   overflow: "hidden",
-                  border: "1px solid var(--rule)",
+                  border: "1px solid var(--line)",
+                  borderRadius: "var(--r-foto)",
                 }}
               >
                 <Image sizes="(max-width: 559px) 50vw, 33vw"
@@ -275,7 +276,8 @@ export function TabFotos({ usuarioId, fotos, setFotos }) {
                   position: "relative",
                   width: "100%",
                   aspectRatio: "1 / 1",
-                  border: "1px solid var(--rule)",
+                  border: "1px solid var(--line)",
+                  borderRadius: "var(--r-foto)",
                   overflow: "hidden",
                 }}
               >

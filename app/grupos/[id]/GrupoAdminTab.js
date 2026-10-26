@@ -37,7 +37,7 @@ export function GrupoAdminTab({ grupoId, usuarioId, miembros, onMiembroExpulsado
           return (
             <div
               key={m.id}
-              style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "10px 14px", background: "var(--surface)", border: "1px solid var(--rule)" }}
+              style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "10px 14px", background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "var(--r-card)" }}
             >
               <Link href={`/perfil/${m.nick}`} style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
                 <div style={{ position: "relative", width: 34, height: 34, borderRadius: "50%", overflow: "hidden", flexShrink: 0 }}>

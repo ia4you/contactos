@@ -48,7 +48,7 @@ function TarjetaEvento({ evento, clubId, onApuntado }) {
   }
 
   return (
-    <div style={{ background: "var(--surface)", border: "1px solid var(--rule)", marginTop: 20, overflow: "hidden" }}>
+    <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "var(--r-card)", marginTop: 20, overflow: "hidden" }}>
       {evento.foto && (
         <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9" }}>
           <Image sizes="(max-width: 900px) 100vw, 700px" src={evento.foto} alt="" fill unoptimized={false} style={{ objectFit: "cover" }} onContextMenu={(e) => e.preventDefault()} />
@@ -139,7 +139,7 @@ export function ClubDetalleShell({ slug }) {
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "40px 24px 80px" }}>
       <div className="club-detalle-layout" style={{ display: "flex", gap: 40, alignItems: "flex-start" }}>
         <div className="club-detalle-galeria" style={{ width: 400, flexShrink: 0 }}>
-          <div style={{ position: "relative", width: "100%", aspectRatio: "4 / 3", border: "1px solid var(--rule)", overflow: "hidden" }}>
+          <div style={{ position: "relative", width: "100%", aspectRatio: "4 / 3", border: "1px solid var(--line)", borderRadius: "var(--r-foto)", overflow: "hidden" }}>
             <Image sizes="(max-width: 900px) 100vw, 400px" src={principal} alt="" fill unoptimized={false} style={{ objectFit: "cover" }} onContextMenu={preventContextMenu} />
           </div>
           {miniaturas.length > 0 && (
@@ -155,7 +155,8 @@ export function ClubDetalleShell({ slug }) {
                       position: "relative",
                       flex: 1,
                       aspectRatio: "1 / 1",
-                      border: "1px solid var(--rule)",
+                      border: "1px solid var(--line)",
+                      borderRadius: "var(--r-foto)",
                       overflow: "hidden",
                       padding: 0,
                       cursor: "pointer",

@@ -123,7 +123,7 @@ export function AdminBlog() {
 
   return (
     <div>
-      <div style={{ background: "var(--surface)", border: "1px solid var(--rule)", padding: 24 }}>
+      <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "var(--r-card)", padding: 24 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <h2 className="heading" style={{ fontSize: 22, color: "var(--text)" }}>
             {form.id ? "Editar artículo" : "Nuevo artículo"}
@@ -193,7 +193,7 @@ export function AdminBlog() {
           </label>
 
           {(previewUrl || form.foto) && (
-            <div style={{ position: "relative", width: 240, aspectRatio: "16 / 9", overflow: "hidden", border: "1px solid var(--rule)" }}>
+            <div style={{ position: "relative", width: 240, aspectRatio: "16 / 9", overflow: "hidden", border: "1px solid var(--line)", borderRadius: "var(--r-foto)" }}>
               <Image sizes="240px" src={previewUrl || `/uploads/blog/${form.foto}`} alt="" fill unoptimized style={{ objectFit: "cover" }} />
             </div>
           )}
@@ -237,7 +237,8 @@ export function AdminBlog() {
                 key={p.id}
                 style={{
                   background: "var(--surface)",
-                  border: "1px solid var(--rule)",
+                  border: "1px solid var(--line)",
+                  borderRadius: "var(--r-foto)",
                   padding: 18,
                   display: "flex",
                   justifyContent: "space-between",

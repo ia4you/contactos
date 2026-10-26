@@ -38,7 +38,7 @@ function CabeceraTarjeta({ usuario, avatarFilename, tiempo }) {
 function TarjetaPublicacion({ publicacion, usuario, avatarFilename }) {
   const p = publicacion;
   return (
-    <div style={{ background: "var(--surface)", border: "1px solid var(--rule)", padding: 20, marginBottom: 16 }}>
+    <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "var(--r-card)", padding: 20, marginBottom: 16 }}>
       <CabeceraTarjeta usuario={usuario} avatarFilename={avatarFilename} tiempo={tiempoRelativo(p.created_at)} />
 
       <div style={{ marginTop: 16 }}>

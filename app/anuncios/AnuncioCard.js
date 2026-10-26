@@ -17,7 +17,7 @@ export function AnuncioCard({ anuncio, esPropio, onEditar, onEliminar }) {
   const descripcionLarga = anuncio.descripcion.length > 140;
 
   return (
-    <div style={{ background: "var(--surface)", border: "1px solid var(--rule)", padding: 20 }}>
+    <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "var(--r-card)", padding: 20 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
         <div style={{ position: "relative", width: 36, height: 36, borderRadius: "50%", overflow: "hidden", flexShrink: 0 }}>
           <Image sizes="36px" src={src} alt="" fill unoptimized={false} style={{ objectFit: "cover" }} />

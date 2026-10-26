@@ -141,7 +141,8 @@ function TarjetaClub({ club, onVerMas }) {
   const estiloTarjeta = {
     display: "block",
     background: "var(--surface)",
-    border: "1px solid var(--rule)",
+    border: "1px solid var(--line)",
+    borderRadius: "var(--r-foto)",
     padding: 20,
     textDecoration: "none",
     cursor: "pointer",

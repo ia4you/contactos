@@ -12,7 +12,7 @@ function formatearFecha(fecha) {
 
 function TarjetaBlog({ post }) {
   return (
-    <article style={{ background: "var(--surface)", border: "1px solid var(--rule)" }}>
+    <article style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "var(--r-card)" }}>
       <Link href={`/blog/${post.slug}`} style={{ display: "block", position: "relative", width: "100%", aspectRatio: "16 / 9", overflow: "hidden" }}>
         {post.foto ? (
           <Image sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"

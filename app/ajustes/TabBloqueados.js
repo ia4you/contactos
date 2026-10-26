@@ -45,7 +45,8 @@ export function TabBloqueados() {
                   alignItems: "center",
                   gap: 14,
                   padding: "10px 14px",
-                  border: "1px solid var(--rule)",
+                  border: "1px solid var(--line)",
+                  borderRadius: "var(--r-foto)",
                 }}
               >
                 <div style={{ position: "relative", width: 40, height: 40, borderRadius: "50%", overflow: "hidden", flexShrink: 0 }}>

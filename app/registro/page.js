@@ -287,7 +287,8 @@ export default function Registro() {
                   flexShrink: 0,
                   borderRadius: "50%",
                   overflow: "hidden",
-                  border: "1px solid var(--rule)",
+                  border: "1px solid var(--line)",
+                  borderRadius: "var(--r-foto)",
                   background: "var(--gold-tint)",
                 }}
               >

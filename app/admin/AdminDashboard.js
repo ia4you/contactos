@@ -28,7 +28,7 @@ export function AdminDashboard() {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 16 }}>
       {TARJETAS.map((t) => (
-        <div key={t.key} style={{ background: "var(--surface)", border: "1px solid var(--rule)", padding: 20, textAlign: "center" }}>
+        <div key={t.key} style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "var(--r-card)", padding: 20, textAlign: "center" }}>
           <p className="heading" style={{ fontSize: 40, color: "var(--gold)" }}>{stats[t.key]}</p>
           <p style={{ marginTop: 6, fontFamily: "var(--font-body)", fontSize: 12, letterSpacing: "0.04em", color: "var(--text-muted)" }}>
             {t.label}

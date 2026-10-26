@@ -34,7 +34,7 @@ export function AdminDenuncias() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       {denuncias.map((d) => (
-        <div key={d.id} style={{ background: "var(--surface)", border: "1px solid var(--rule)", padding: 18, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+        <div key={d.id} style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "var(--r-card)", padding: 18, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
           <div>
             <p style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "var(--text)" }}>
               <strong>{d.reporter_nick}</strong> denunció a <strong>{d.reported_nick}</strong>

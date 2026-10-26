@@ -67,7 +67,7 @@ export function SubirFotoForm({ yaTiene }) {
           Certifico que todas las personas de la foto son mayores de edad y han consentido.
         </label>
         {error && <p style={{ color: "var(--danger)", fontSize: 14, marginBottom: 12 }}>{error}</p>}
-        <button type="submit" disabled={!archivo || !certifico || subiendo} className="foto-overlay-btn">
+        <button type="submit" disabled={!archivo || !certifico || subiendo} className="btn-gold" style={{ width: "100%" }}>
           {subiendo ? "Subiendo…" : "Subir foto"}
         </button>
       </form>

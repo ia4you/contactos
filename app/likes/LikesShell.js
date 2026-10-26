@@ -131,7 +131,7 @@ function TabLikesFotos({ usuarioId }) {
     <div className="fotos-grid-2a">
       {fotos.map((f) => (
         <Link key={f.id} href={`/mi-perfil?tab=fotos#foto-${f.id}`} style={{ display: "block" }}>
-          <div style={{ position: "relative", aspectRatio: "1 / 1", overflow: "hidden", border: "1px solid var(--rule)" }}>
+          <div style={{ position: "relative", aspectRatio: "1 / 1", overflow: "hidden", border: "1px solid var(--line)", borderRadius: "var(--r-foto)" }}>
             <Image sizes="(max-width: 559px) 50vw, 33vw" src={`/uploads/${usuarioId}/${f.filename}`} alt="" fill unoptimized={false} style={{ objectFit: "cover" }} />
           </div>
           <p style={{ marginTop: 6, display: "flex", alignItems: "center", gap: 5, fontFamily: "var(--font-body)", fontSize: 12, color: "var(--text-muted)" }}>

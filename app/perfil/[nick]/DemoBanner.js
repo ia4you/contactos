@@ -5,7 +5,8 @@ export function DemoBanner() {
     <div
       style={{
         background: "var(--surface)",
-        border: "1px solid var(--rule)",
+        border: "1px solid var(--line)",
+        borderRadius: "var(--r-foto)",
         padding: "14px 24px",
         display: "flex",
         alignItems: "center",

@@ -1547,7 +1547,8 @@ button.fetiche-chip {
 .foto-overlay-btn {
   width: 100%;
   min-height: 36px;
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
   background: var(--veil-strong);
   color: var(--text);
   padding: 6px;
@@ -2564,4 +2565,12 @@ button.fetiche-chip {
   border-color: var(--line-strong);
   color: var(--text);
   cursor: default;
+}
+
+/* Rejillas de fotos: esquinas redondeadas */
+.fotos-grid > *,
+.fotos-grid-2a > *,
+.fotos-grid-publicas > * {
+  border-radius: var(--r-foto);
+  overflow: hidden;
 }

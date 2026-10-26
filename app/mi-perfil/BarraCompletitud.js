@@ -6,7 +6,7 @@ export function BarraCompletitud({ usuario, fotos, gustosCount }) {
   const { pct, siguientePaso } = calcularCompletitud(usuario, fotos, gustosCount);
 
   return (
-    <div style={{ background: "var(--surface)", border: "1px solid var(--rule)", padding: "16px 20px", marginTop: 20 }}>
+    <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "var(--r-card)", padding: "16px 20px", marginTop: 20 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
         <p style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "var(--text)" }}>
           Perfil al {pct}%{siguientePaso && ` · Siguiente paso: ${siguientePaso}`}

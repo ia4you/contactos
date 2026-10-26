@@ -68,7 +68,7 @@ export function CrearHistoriaModal({ onClose, onCreada }) {
         </p>
 
         {previewUrl ? (
-          <div style={{ marginTop: 16, position: "relative", width: "100%", aspectRatio: "9 / 12", overflow: "hidden", border: "1px solid var(--rule)" }}>
+          <div style={{ marginTop: 16, position: "relative", width: "100%", aspectRatio: "9 / 12", overflow: "hidden", border: "1px solid var(--line)", borderRadius: "var(--r-foto)" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={previewUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
           </div>

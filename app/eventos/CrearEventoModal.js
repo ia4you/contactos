@@ -170,7 +170,7 @@ export function CrearEventoModal({ eventoExistente, islaPorDefecto, onClose, onG
             <span className="label-field">Foto (opcional)</span>
             {previewUrl ? (
               <div>
-                <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", overflow: "hidden", border: "1px solid var(--rule)" }}>
+                <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", overflow: "hidden", border: "1px solid var(--line)", borderRadius: "var(--r-foto)" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={previewUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                 </div>

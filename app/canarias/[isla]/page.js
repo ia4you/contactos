@@ -244,7 +244,7 @@ export default function IslaPage({ params }) {
 function PasoIsla({ numero, titulo, children }) {
   return (
     <div>
-      <span className="heading" style={{ fontSize: 40, fontStyle: "italic", color: "rgba(217,178,107,0.35)" }}>
+      <span className="heading" style={{ fontSize: 40, fontStyle: "italic", color: "var(--text-muted)" }}>
         {numero}
       </span>
       <h3 className="heading" style={{ marginTop: 10, fontSize: 18, color: "var(--text)" }}>

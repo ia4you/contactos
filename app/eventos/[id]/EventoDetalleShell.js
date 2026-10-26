@@ -142,7 +142,7 @@ export function EventoDetalleShell({ eventoId }) {
               const src = avatarSrc(a.id, a.avatar_filename, a.profile_type);
               return (
                 <Link key={a.id} href={`/perfil/${a.nick}`} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, width: 60, textDecoration: "none" }}>
-                  <div style={{ position: "relative", width: 44, height: 44, borderRadius: "50%", overflow: "hidden", border: a.status === "apuntado" ? "2px solid var(--gold)" : "2px solid rgba(246,231,225,0.2)" }}>
+                  <div style={{ position: "relative", width: 44, height: 44, borderRadius: "50%", overflow: "hidden", border: a.status === "apuntado" ? "2px solid var(--gold)" : "2px solid var(--line-strong)" }}>
                     <Image sizes="44px" src={src} alt="" fill unoptimized={false} style={{ objectFit: "cover" }} />
                   </div>
                   <span style={{ fontFamily: "var(--font-body)", fontSize: 12, color: "var(--text-secondary)", textAlign: "center", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: "100%" }}>

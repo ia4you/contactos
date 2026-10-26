@@ -288,7 +288,7 @@ export default function Registro() {
                   borderRadius: "50%",
                   overflow: "hidden",
                   border: "1px solid var(--rule)",
-                  background: "rgba(217,178,107,0.06)",
+                  background: "var(--gold-tint)",
                 }}
               >
                 {fotoPreview && (

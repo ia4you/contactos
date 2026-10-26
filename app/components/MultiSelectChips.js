@@ -158,7 +158,7 @@ export function MultiSelectChips({
                   padding: "10px 14px",
                   fontFamily: "var(--font-body)",
                   fontSize: 14,
-                  background: marcado ? "rgba(217,178,107,0.15)" : "transparent",
+                  background: marcado ? "var(--gold-tint)" : "transparent",
                   color: deshabilitado ? "var(--text-muted)" : marcado ? "var(--gold)" : "var(--text)",
                   border: "none",
                   cursor: deshabilitado ? "not-allowed" : "pointer",

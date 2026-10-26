@@ -2576,3 +2576,125 @@ button.fetiche-chip {
   border-radius: var(--r-foto);
   overflow: hidden;
 }
+
+/* Descubrir: una tarjeta a la vez, pasar / me gusta */
+.descubrir {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 14px 16px calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 24px);
+}
+.descubrir__titulo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+.descubrir__cargando {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 60px 0;
+}
+.descubrir__tarjeta {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  max-height: 60vh;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--text);
+}
+.descubrir__chips {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.descubrir__chip {
+  font-size: var(--fs-12);
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: var(--r-pill);
+  background: rgba(20, 19, 21, 0.72);
+  color: var(--text);
+}
+.descubrir__chip--aura {
+  background: var(--aura);
+  color: var(--on-aura);
+}
+.descubrir__pie {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 90px 20px 22px;
+  background: linear-gradient(transparent, var(--bg) 88%);
+}
+.descubrir__pie p {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+}
+.descubrir__nombre {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.descubrir__nombre h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1;
+  margin: 0;
+}
+.descubrir__online {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--online);
+  flex: none;
+}
+.descubrir__verificado {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--text);
+}
+.descubrir__acciones {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  padding: 18px 0 8px;
+}
+.descubrir__btn {
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.descubrir__btn--like {
+  background: var(--aura);
+  color: var(--on-aura);
+  box-shadow: 0 8px 22px rgba(229, 72, 127, 0.35);
+}
+.descubrir__btn:disabled {
+  opacity: 0.6;
+}
+.descubrir__error {
+  text-align: center;
+  color: var(--danger);
+  margin-top: 10px;
+}

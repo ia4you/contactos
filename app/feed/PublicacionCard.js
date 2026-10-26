@@ -375,7 +375,7 @@ export function PublicacionCard({ publicacion, usuarioActualId, onEliminar }) {
                 aria-hidden="true"
                 style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}
               >
-                <Heart size={88} fill="var(--gold)" color="var(--gold)" className="corazon-doble-click" />
+                <Heart size={88} fill="var(--pink)" color="var(--pink)" className="corazon-doble-click" />
               </div>
             )}
           </ImagenFeed>
@@ -384,8 +384,8 @@ export function PublicacionCard({ publicacion, usuarioActualId, onEliminar }) {
       )}
 
       <div className="tarjeta-feed__interaccion">
-        <button type="button" onClick={toggleLike} aria-pressed={meGusta} className="tarjeta-feed__boton">
-          <Heart size={18} fill={meGusta ? "var(--gold)" : "none"} aria-hidden="true" />
+        <button type="button" onClick={toggleLike} aria-pressed={meGusta} className="tarjeta-feed__boton tarjeta-feed__like">
+          <Heart size={18} fill={meGusta ? "currentColor" : "none"} aria-hidden="true" />
           Me gusta {likesCount > 0 && `(${likesCount})`}
         </button>
         <button

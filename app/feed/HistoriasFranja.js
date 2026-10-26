@@ -32,7 +32,7 @@ const estiloBoton = {
   flexDirection: "column",
   alignItems: "center",
   gap: 8,
-  width: 76,
+  width: 72,
   background: "none",
   border: "none",
   padding: 0,

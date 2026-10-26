@@ -103,10 +103,10 @@ export function Composer({ usuario, avatarUrl, onPublicado, autoAbrir }) {
   }
 
   return (
-    <div style={{ paddingBottom: 20, borderBottom: "1px solid var(--rule)" }}>
-      <div style={{ display: "flex", gap: 14 }}>
-        <div style={{ position: "relative", width: 32, height: 32, borderRadius: "50%", overflow: "hidden", flexShrink: 0 }}>
-          <Image sizes="32px" src={imagenAvatar} alt="" fill unoptimized={false} style={{ objectFit: "cover" }} />
+    <div className={`composer${expandido ? " composer--abierto" : ""}`}>
+      <div style={{ display: "flex", gap: 12, alignItems: expandido ? "flex-start" : "center" }}>
+        <div style={{ position: "relative", width: 36, height: 36, borderRadius: "50%", overflow: "hidden", flexShrink: 0 }}>
+          <Image sizes="36px" src={imagenAvatar} alt="" fill unoptimized={false} style={{ objectFit: "cover" }} />
         </div>
 
         <div style={{ flex: 1 }}>
@@ -124,8 +124,7 @@ export function Composer({ usuario, avatarUrl, onPublicado, autoAbrir }) {
             <button
               type="button"
               onClick={() => setExpandido(true)}
-              className="input-field"
-              style={{ textAlign: "left", cursor: "text", color: "var(--text-muted)" }}
+              className="composer__campo"
             >
               ¿Qué quieres compartir?
             </button>
@@ -133,7 +132,7 @@ export function Composer({ usuario, avatarUrl, onPublicado, autoAbrir }) {
 
           {previewUrl && (
             <div style={{ marginTop: 14, position: "relative" }}>
-              <div style={{ position: "relative", width: "100%", maxHeight: 320, aspectRatio: "16 / 10", overflow: "hidden", border: "1px solid var(--rule)" }}>
+              <div style={{ position: "relative", width: "100%", maxHeight: 320, aspectRatio: "16 / 10", overflow: "hidden", borderRadius: 20, border: "1px solid var(--line)" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={previewUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </div>

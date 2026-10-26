@@ -245,7 +245,7 @@ export default async function PerfilPublico({ params }) {
                 </p>
                 <div style={{ marginTop: 14, display: "flex", flexWrap: "wrap", gap: 10 }}>
                   {nombres.map((nombre) => (
-                    <span key={nombre} className="fetiche-chip active" style={{ cursor: "default" }}>
+                    <span key={nombre} className="fetiche-chip fetiche-chip--info">
                       {nombre}
                     </span>
                   ))}

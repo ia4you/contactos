@@ -1935,23 +1935,29 @@ button.fetiche-chip {
   }
 }
 
-/* Cabecera editorial de /perfil/[nick] */
+/* Cabecera de /perfil/[nick]: foto grande, nick en serif, afinidad en pastilla */
 .perfil-cab {
-  border-bottom: 1px solid var(--rule);
-  padding: 56px 24px 40px;
+  padding: 40px 24px 32px;
 }
 .perfil-cab__inner {
   max-width: 1100px;
   margin: 0 auto;
   display: flex;
-  gap: 36px;
+  gap: 40px;
   align-items: flex-start;
 }
 .perfil-cab__avatar {
   position: relative;
-  width: 120px;
-  height: 120px;
+  width: 240px;
+  height: 300px;
   flex-shrink: 0;
+}
+.perfil-cab__foto {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-card);
+  overflow: hidden;
 }
 .perfil-cab__textos {
   min-width: 0;
@@ -1964,23 +1970,32 @@ button.fetiche-chip {
   gap: 12px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(40px, 5vw, var(--fs-52));
-  line-height: 1.02;
+  font-size: clamp(42px, 5vw, var(--fs-52));
+  line-height: 1;
   color: var(--text);
   overflow-wrap: anywhere;
 }
 .perfil-cab__meta {
-  margin-top: 12px;
+  margin-top: 8px;
   font-family: var(--font-body);
-  font-size: var(--fs-14);
+  font-size: var(--fs-16);
   color: var(--text-secondary);
 }
 .perfil-cab__afinidad {
-  margin-top: 6px;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: var(--fs-22);
-  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 6px 14px 6px 6px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  font-weight: 700;
+  color: var(--text);
+}
+.perfil-cab__afinidad-punto {
+  width: 26px;
+  height: 26px;
 }
 .perfil-cab__bio {
   margin-top: 16px;
@@ -1990,7 +2005,7 @@ button.fetiche-chip {
   color: var(--text-secondary);
 }
 .perfil-cab__bio strong {
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text);
 }
 .perfil-cab__datos {
@@ -2008,33 +2023,70 @@ button.fetiche-chip {
   align-items: center;
   gap: 10px;
 }
-.perfil-cab__acciones .btn-gold,
+.perfil-cab__acciones .btn-aura,
 .perfil-cab__acciones .btn-outline-gold {
-  padding: 11px 22px;
+  padding: 12px 24px;
   font-size: var(--fs-14);
 }
 .perfil-cab__mas {
   width: var(--tap);
   height: var(--tap);
   justify-content: center;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--line-strong);
 }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .perfil-cab {
-    padding: 32px 16px 28px;
+    padding: 0 0 110px;
   }
   .perfil-cab__inner {
     flex-direction: column;
-    gap: 20px;
+    gap: 0;
   }
   .perfil-cab__avatar {
-    width: 96px;
-    height: 96px;
+    width: 100%;
+    height: 320px;
   }
-  .perfil-cab__acciones > button {
+  .perfil-cab__foto {
+    border-radius: 0;
+  }
+  .perfil-cab__avatar::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 120px;
+    background: linear-gradient(transparent, var(--bg));
+    pointer-events: none;
+  }
+  .perfil-cab__textos {
+    position: relative;
+    z-index: 1;
+    margin-top: -40px;
+    padding: 0 20px;
+    width: 100%;
+  }
+  /* Acciones fijas sobre la barra inferior: Mensaje + Me gusta, «⋯» el resto */
+  .perfil-cab__acciones {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
+    z-index: 50;
+    margin: 0;
+    padding: 24px 16px 12px;
+    background: linear-gradient(transparent, var(--bg) 40%);
+  }
+  .perfil-cab__acciones .perfil-cab__mensaje,
+  .perfil-cab__acciones .perfil-cab__like {
     flex: 1;
-    padding-left: 12px;
-    padding-right: 12px;
+    min-height: 54px;
+    font-weight: 700;
+  }
+  .perfil-cab__acciones .perfil-cab__like {
+    flex: 1.3;
+  }
+  .perfil-cab__acciones .dropdown-menu {
+    top: auto;
+    bottom: calc(100% + 8px);
   }
 }
 
@@ -2504,4 +2556,12 @@ button.fetiche-chip {
 }
 .site-footer__enlace:hover {
   color: var(--gold);
+}
+
+/* Chip informativo (gustos en el perfil): no clicable, sin relleno de selección */
+.fetiche-chip--info {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+  color: var(--text);
+  cursor: default;
 }

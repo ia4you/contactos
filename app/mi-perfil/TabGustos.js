@@ -73,7 +73,7 @@ export function TabGustos({ setFetichesCount }) {
       ) : (
         <div style={{ marginTop: 20, display: "flex", flexWrap: "wrap", gap: 10 }}>
           {[...guardados].map((id) => (
-            <span key={id} className="fetiche-chip active" style={{ cursor: "default" }}>
+            <span key={id} className="fetiche-chip fetiche-chip--info">
               {nombrePorId[id]}
             </span>
           ))}

@@ -154,8 +154,8 @@ export function PerfilCabecera({
     <header className="perfil-cab">
       <div className="perfil-cab__inner">
         <div className="perfil-cab__avatar">
-          <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: "50%", overflow: "hidden" }}>
-            <Image sizes="120px" src={avatarSrc} alt="" fill unoptimized={false} style={{ objectFit: "cover" }} />
+          <div className="perfil-cab__foto">
+            <Image sizes="(max-width: 767px) 100vw, 240px" priority src={avatarSrc} alt="" fill unoptimized={false} style={{ objectFit: "cover" }} />
           </div>
           {online && <PuntoOnline size={16} />}
         </div>
@@ -170,7 +170,12 @@ export function PerfilCabecera({
             />
           </h1>
           <p className="perfil-cab__meta">{meta.join(" · ")}</p>
-          {compatibilidad && <p className="perfil-cab__afinidad">{compatibilidad.pct} % de afinidad</p>}
+          {compatibilidad && (
+            <p className="perfil-cab__afinidad">
+              <span className="punto-aura perfil-cab__afinidad-punto" aria-hidden="true" />
+              {compatibilidad.pct} % de afinidad
+            </p>
+          )}
 
           {usuario.profile_type === "pareja" ? (
             <>
@@ -187,14 +192,16 @@ export function PerfilCabecera({
 
           {!esPropio && (
             <div className="perfil-cab__acciones">
+              <button type="button" onClick={enviarMensaje} disabled={cargandoMensaje} className="btn-outline-gold perfil-cab__mensaje">
+                Mensaje
+              </button>
               <button
                 type="button"
                 onClick={toggleLike}
                 disabled={cargandoLike}
                 aria-pressed={meGusta}
-                className={meGusta ? "btn-outline-gold" : "btn-gold"}
-                style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
-              >
+                className={`perfil-cab__like ${meGusta ? "btn-outline-gold" : "btn-aura"}`}
+                              >
                 <Heart
                   size={15}
                   fill={meGusta ? "currentColor" : "none"}
@@ -202,9 +209,6 @@ export function PerfilCabecera({
                   aria-hidden="true"
                 />
                 {meGusta ? "Te gusta" : "Dar like"}
-              </button>
-              <button type="button" onClick={enviarMensaje} disabled={cargandoMensaje} className="btn-outline-gold">
-                Enviar mensaje
               </button>
 
               <div ref={menuRef} style={{ position: "relative" }}>
@@ -221,7 +225,7 @@ export function PerfilCabecera({
                   <MoreHorizontal size={20} aria-hidden="true" />
                 </button>
                 {/* hidden y no desmontado: el diálogo de denuncia vive dentro */}
-                <div id="perfil-mas-acciones" className="dropdown-menu" hidden={!menuAbierto} style={{ top: "calc(100% + 6px)" }}>
+                <div id="perfil-mas-acciones" className="dropdown-menu" hidden={!menuAbierto}>
                   {amistad === "amigos" ? null : amistad === "enviada" ? (
                     <button type="button" disabled className="dropdown-item" style={{ cursor: "not-allowed", opacity: 0.6 }}>
                       Solicitud de amistad enviada

@@ -254,6 +254,9 @@ export default function Buscar() {
         </aside>
 
         <section style={{ padding: "24px" }}>
+          <Link href="/descubrir" className="btn-outline-gold" style={{ marginBottom: 20 }}>
+            Descubrir perfiles
+          </Link>
           {perfiles.length === 0 && !cargando ? (
             <p style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "var(--text-muted)", textAlign: "center", padding: "60px 0" }}>
               No se encontraron perfiles con estos filtros.

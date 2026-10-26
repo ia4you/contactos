@@ -15,6 +15,7 @@ export default function robots() {
           "/notificaciones",
           "/api/",
           "/buscar",
+          "/descubrir",
           "/grupos",
           "/eventos",
           "/anuncios",

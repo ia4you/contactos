@@ -24,6 +24,7 @@ import {
   Images,
   UserPlus,
   BookOpen,
+  Layers,
 } from "lucide-react";
 import { AVATAR_PLACEHOLDER, ISLANDS } from "@/lib/constants";
 import { Marca } from "./Marca";
@@ -35,6 +36,7 @@ const ISLAND_LABEL = Object.fromEntries(ISLANDS.map((i) => [i.value, i.label]));
 
 // Secciones secundarias: menú del avatar (≥768px) y hoja "Más" (móvil).
 const EXPLORAR = [
+  { href: "/descubrir", texto: "Descubrir", icono: Layers },
   { href: "/grupos", texto: "Grupos", icono: Users },
   { href: "/eventos", texto: "Eventos", icono: CalendarDays },
   { href: "/anuncios", texto: "Anuncios", icono: Megaphone },

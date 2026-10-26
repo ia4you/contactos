@@ -2446,7 +2446,9 @@ button.fetiche-chip {
     padding: 32px 0 64px;
   }
   .hero-tarjeta--alta {
-    min-height: 380px;
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 360px;
   }
   .hero-tarjeta {
     min-height: 180px;

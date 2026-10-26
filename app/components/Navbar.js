@@ -150,7 +150,7 @@ function HojaMas({ onClose, contadores }) {
       <nav aria-label="Más secciones" style={{ borderTop: "1px solid var(--rule)" }}>
         {items.map(({ href, texto, icono: Icono, valor }) => (
           <Link key={href} href={href} onClick={onClose} className="hoja-item">
-            <Icono size={20} strokeWidth={1.6} color="var(--gold)" aria-hidden="true" />
+            <Icono size={20} strokeWidth={1.6} aria-hidden="true" />
             {texto}
             {valor > 0 && (
               <span className="contador" aria-label={`${valor} nuevos`}>
@@ -192,12 +192,12 @@ function NavInferior({ pathname, contadores }) {
           <Link
             key={texto}
             href={href}
-            className="nav-inferior__item"
+            className={`nav-inferior__item${texto === "Publicar" ? " nav-inferior__publicar" : ""}`}
             aria-current={activo ? "page" : undefined}
-            aria-label={valor > 0 ? etiquetaConContador(texto, valor) : undefined}
+            aria-label={valor > 0 ? etiquetaConContador(texto, valor) : texto === "Publicar" ? "Publicar" : undefined}
           >
-            <Icono size={22} strokeWidth={1.6} aria-hidden="true" />
-            <span aria-hidden={valor > 0 ? "true" : undefined}>{texto}</span>
+            <Icono size={22} strokeWidth={texto === "Publicar" ? 2.4 : 1.6} aria-hidden="true" />
+            <span aria-hidden={valor > 0 ? "true" : undefined} className={texto === "Publicar" ? "sr-only" : undefined}>{texto}</span>
             <Contador valor={valor} />
           </Link>
         ))}

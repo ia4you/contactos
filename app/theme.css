@@ -999,8 +999,8 @@ button.fetiche-chip {
     z-index: 60;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    background: var(--bg-deep);
-    border-top: 1px solid var(--rule);
+    background: var(--bg);
+    border-top: 1px solid var(--line);
     padding-bottom: env(safe-area-inset-bottom);
   }
 }
@@ -1017,14 +1017,24 @@ button.fetiche-chip {
   color: var(--text-muted);
   background: transparent;
   border: none;
-  border-top: 2px solid transparent;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
 .nav-inferior__item[aria-current="page"],
 .nav-inferior__item[aria-expanded="true"] {
-  color: var(--gold);
-  border-top-color: var(--gold);
+  color: var(--text);
+  font-weight: 700;
+}
+/* Publicar: círculo con degradado */
+.nav-inferior__publicar {
+  justify-self: center;
+  align-self: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--aura);
+  color: var(--on-aura);
 }
 .nav-inferior__item .contador {
   top: 6px;

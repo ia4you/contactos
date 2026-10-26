@@ -83,7 +83,7 @@ function CabeceraUsuario({ userId, nick, profileType, island, avatarFilename, ti
   );
 }
 
-// Fecha grande en Cormorant itálica dorada + día de la semana y mes cortos
+// Fecha grande en Instrument Serif + día de la semana y mes cortos
 // (SÁB · OCT), separada del contenido por una regla vertical.
 function horaEvento(iso) {
   return new Date(iso).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });

@@ -1,49 +1,60 @@
 /* ==========================================================================
-   Burdeos Editorial: tokens, base y componentes compartidos. Fondo negro
-   cálido; el burdeos (--wine) es solo acento.
-   Los nombres antiguos (--bg-secondary, --border-gold, --gold-light,
-   --burdeos) se mantienen como alias: siguen en uso en estilos inline de
-   pantallas aún no rediseñadas.
+   Aura: tokens, base y componentes compartidos. El degradado (--aura) solo
+   va en momentos emocionales: Me gusta, afinidad, anillo de historias, botón
+   Publicar y CTA de la landing. Los nombres antiguos (--gold, --rule,
+   --wine…) son alias de los nuevos tokens.
    ========================================================================== */
 
 :root {
   /* Color */
-  --bg: #0f0c0d;
-  --bg-deep: #0a0809;
-  --surface: #161112;
-  --text: #f6e7e1;
-  --text-secondary: #e6cfc7;
-  --text-muted: #d3b3aa;
-  --gold: #d9b26b;
-  --gold-hover: #e3c285;
-  --gold-tint: rgba(217, 178, 107, 0.1);
-  --rule: rgba(217, 178, 107, 0.16);
-  --rule-strong: rgba(217, 178, 107, 0.6);
-  --line-light: rgba(246, 231, 225, 0.5);
-  --cream: #f6e7e1;
-  --on-cream: #2a0b12;
-  --wine: #8c2a3c; /* solo acento: contadores, peligro, detalles; nunca fondo de superficies */
+  --bg: #141315;
+  --surface: #1b191c;
+  --surface-2: #1e1c1f;
+  --line: #2a2729;
+  --line-strong: #3a3733;
+  --text: #f2eee8;
+  --text-secondary: #bdb6ac;
+  --text-muted: #9e978e;
+  --aura: linear-gradient(120deg, #ff8a5b 0%, #e5487f 55%, #8a5cf6 100%);
+  --pink: #e5487f; /* contadores y punto de notificación */
+  --online: #5bd68a;
   --danger: #f08a8a;
   --danger-border: #c25a5a;
-  --online: #4ade80;
+  --on-aura: #fff;
 
   /* Velos sobre imágenes (rgba de --bg) */
-  --veil-0: rgba(15, 12, 13, 0);
-  --veil-soft: rgba(15, 12, 13, 0.35);
-  --veil: rgba(15, 12, 13, 0.55);
-  --veil-strong: rgba(15, 12, 13, 0.8);
-  --veil-solid: rgba(15, 12, 13, 0.92);
+  --veil-0: rgba(20, 19, 21, 0);
+  --veil-soft: rgba(20, 19, 21, 0.35);
+  --veil: rgba(20, 19, 21, 0.55);
+  --veil-strong: rgba(20, 19, 21, 0.8);
+  --veil-solid: rgba(20, 19, 21, 0.92);
 
-  /* Alias de los tokens anteriores */
-  --bg-secondary: var(--bg-deep);
-  --border-gold: var(--rule);
-  --border-gold-hover: var(--rule-strong);
-  --gold-light: var(--gold-hover);
-  --burdeos: var(--wine);
+  /* Alias de los tokens anteriores (siguen en estilos inline). El dorado y el
+     burdeos ya no existen: lo que era acento pasa a ser texto claro. */
+  --bg-deep: var(--bg);
+  --bg-secondary: var(--bg);
+  --gold: var(--text);
+  --gold-hover: #fff;
+  --gold-light: #fff;
+  --gold-tint: rgba(242, 238, 232, 0.06);
+  --rule: var(--line);
+  --rule-strong: var(--line-strong);
+  --border-gold: var(--line);
+  --border-gold-hover: var(--line-strong);
+  --line-light: var(--line-strong);
+  --cream: var(--surface-2);
+  --on-cream: var(--text);
+  --wine: var(--pink);
+  --burdeos: var(--pink);
 
-  /* Tipografía */
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-body: var(--font-jost), "Jost", system-ui, sans-serif;
+  /* Forma */
+  --r-pill: 999px;
+  --r-card: 26px;
+  --r-foto: 20px;
+
+/* Tipografía */
+  --font-display: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-body: var(--font-instrument-sans), "Instrument Sans", system-ui, sans-serif;
   --fs-12: 12px;
   --fs-14: 14px;
   --fs-16: 16px;
@@ -160,7 +171,7 @@ textarea::placeholder {
 
 .heading {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text);
   line-height: 1.15;
 }
@@ -234,7 +245,8 @@ textarea::placeholder {
   text-align: center;
   cursor: pointer;
   text-decoration: none;
-  border-radius: 0;
+  border-radius: var(--r-pill);
+  font-weight: 600;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .btn-gold:disabled,
@@ -249,20 +261,47 @@ textarea::placeholder {
   opacity: 1;
   background: transparent;
   color: var(--text-muted);
-  border-color: var(--rule-strong);
+  border-color: var(--line-strong);
 }
 
-/* Primario */
+/* Primario: fondo --text, texto --bg (el degradado queda para los momentos emocionales) */
 .btn-gold {
   background: var(--gold);
   color: var(--bg);
-  border: 1px solid var(--gold);
+  border: 1px solid var(--text);
   padding: 18px 24px;
   font-size: var(--fs-16);
 }
 .btn-gold:hover:not(:disabled) {
-  background: var(--gold-hover);
-  border-color: var(--gold-hover);
+  background: #fff;
+  border-color: #fff;
+}
+
+/* El degradado: Me gusta, CTA principal de la landing, Publicar */
+.btn-aura {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--aura);
+  color: var(--on-aura);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-16);
+  padding: 18px 30px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter 0.2s ease;
+}
+.btn-aura:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.btn-aura:disabled {
+  opacity: 0.55;
+  cursor: default;
 }
 
 /* Secundario */
@@ -280,8 +319,8 @@ textarea::placeholder {
 /* Acción menor (secundario con acento dorado) */
 .btn-outline-gold {
   background: transparent;
-  color: var(--gold);
-  border: 1px solid var(--rule-strong);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
   padding: 10px 18px;
 }
 .btn-outline-gold:hover:not(:disabled) {
@@ -293,7 +332,7 @@ textarea::placeholder {
   border-color: var(--gold);
 }
 .btn-outline-gold[aria-pressed="false"] {
-  border-color: var(--rule);
+  border-color: var(--line);
   color: var(--text-secondary);
 }
 
@@ -306,6 +345,7 @@ textarea::placeholder {
   color: var(--text-secondary);
   background: transparent;
   border: none;
+  border-radius: 50%;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -330,11 +370,11 @@ textarea::placeholder {
 .input-field {
   width: 100%;
   min-height: var(--tap);
-  background: transparent;
-  border: 1px solid var(--rule);
-  border-radius: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
   color: var(--text);
-  padding: 12px 16px;
+  padding: 12px 20px;
   font-family: var(--font-body);
   font-size: var(--fs-16);
   font-weight: 400;
@@ -342,7 +382,10 @@ textarea::placeholder {
   color-scheme: dark;
 }
 .input-field:hover {
-  border-color: var(--rule-strong);
+  border-color: var(--text-muted);
+}
+textarea.input-field {
+  border-radius: var(--r-foto);
 }
 .input-field:focus,
 .input-field:focus-visible {
@@ -361,13 +404,14 @@ select.input-field {
   appearance: none;
   -webkit-appearance: none;
   padding-right: 44px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23D9B26B' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-color: var(--surface-2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F2EEE8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 16px center;
   cursor: pointer;
 }
 input[type="date"].input-field::-webkit-calendar-picker-indicator {
-  filter: invert(78%) sepia(30%) saturate(600%) hue-rotate(350deg);
+  filter: invert(1) opacity(0.8);
   cursor: pointer;
 }
 
@@ -389,9 +433,9 @@ input[type="checkbox"] {
   width: 20px;
   height: 20px;
   margin: 2px 0 0;
-  border: 1px solid var(--rule-strong);
-  background: var(--surface);
-  border-radius: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  border-radius: 7px;
   display: inline-grid;
   place-content: center;
   cursor: pointer;
@@ -436,9 +480,9 @@ input[type="file"]::file-selector-button {
   margin-right: 14px;
   padding: 10px 18px;
   background: transparent;
-  color: var(--gold);
-  border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
   cursor: pointer;
 }
 input[type="file"]::file-selector-button:hover {
@@ -511,9 +555,11 @@ input[type="file"]::file-selector-button:hover {
   right: 8px;
   font-family: var(--font-body);
   font-size: var(--fs-12);
-  padding: 2px 6px;
-  background: var(--gold);
-  color: var(--bg);
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--veil-strong);
+  color: var(--text);
+  font-weight: 600;
 }
 .tarjeta-perfil__pie {
   position: absolute;
@@ -525,7 +571,7 @@ input[type="file"]::file-selector-button:hover {
 }
 .tarjeta-perfil__nick {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: var(--fs-22);
   line-height: 1.1;
   color: var(--text);
@@ -560,10 +606,10 @@ input[type="file"]::file-selector-button:hover {
   color: var(--text-muted);
 }
 
-/* Título de widget / bloque lateral: Cormorant + regla dorada corta. */
+/* Título de widget / bloque lateral: serif + regla corta. */
 .widget-titulo {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: var(--fs-22);
   line-height: 1.15;
   color: var(--text);
@@ -607,7 +653,8 @@ input[type="file"]::file-selector-button:hover {
   font-size: var(--fs-14);
   text-align: center;
   padding: 12px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
   color: var(--text-secondary);
   background: transparent;
   cursor: pointer;
@@ -615,8 +662,10 @@ input[type="file"]::file-selector-button:hover {
 }
 .pill-select.active,
 .pill-select[aria-pressed="true"] {
-  border-color: var(--gold);
-  color: var(--gold);
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+  font-weight: 600;
 }
 
 .fetiche-chip {
@@ -626,7 +675,8 @@ input[type="file"]::file-selector-button:hover {
   font-family: var(--font-body);
   font-size: var(--fs-14);
   padding: 6px 16px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
   color: var(--text-secondary);
   background: transparent;
   cursor: pointer;
@@ -637,8 +687,10 @@ button.fetiche-chip {
 }
 .fetiche-chip.active,
 .fetiche-chip[aria-pressed="true"] {
-  border-color: var(--gold);
-  color: var(--gold);
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+  font-weight: 600;
 }
 
 .etiqueta-tarjeta {
@@ -690,7 +742,9 @@ button.fetiche-chip {
   top: calc(100% + 12px);
   min-width: 220px;
   background: var(--surface);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--line);
+  border-radius: var(--r-foto);
+  overflow: hidden;
   z-index: 200;
   padding: 6px 0;
 }
@@ -727,7 +781,7 @@ button.fetiche-chip {
   gap: 8px;
   overflow-x: auto;
   scrollbar-width: none;
-  box-shadow: inset 0 -1px 0 var(--rule);
+  padding: 2px 0;
 }
 .tab-nav::-webkit-scrollbar {
   display: none;
@@ -761,20 +815,24 @@ button.fetiche-chip {
   font-size: var(--fs-16);
   color: var(--text-muted);
   background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  padding: 12px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  padding: 8px 18px;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color 0.2s ease, background 0.2s ease;
 }
 .tab-nav-item:hover {
   color: var(--text);
+  border-color: var(--text-muted);
 }
 .tab-nav-item.active,
 .tab-nav-item[aria-selected="true"] {
-  color: var(--text);
-  border-bottom-color: var(--gold);
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+  font-weight: 700;
 }
 
 /* ---------- Cabecera ---------- */
@@ -820,10 +878,10 @@ button.fetiche-chip {
 .marca__nombre {
   font-family: var(--font-display);
   font-size: var(--fs-22);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: 0.08em;
-  color: var(--gold);
+  letter-spacing: 0.01em;
+  color: var(--text);
   white-space: nowrap;
 }
 .site-header__der {
@@ -859,11 +917,12 @@ button.fetiche-chip {
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
-  background: var(--wine);
-  color: var(--text);
+  border-radius: 9px;
+  background: var(--pink);
+  color: var(--on-aura);
   font-family: var(--font-body);
   font-size: var(--fs-12);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 18px;
   text-align: center;
 }
@@ -885,7 +944,7 @@ button.fetiche-chip {
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--line-strong);
 }
 
 @media (max-width: 767px) {
@@ -989,7 +1048,8 @@ button.fetiche-chip {
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
   background: var(--surface);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
   padding: 28px;
 }
 .dialogo-fondo--hoja {
@@ -1000,7 +1060,8 @@ button.fetiche-chip {
   max-width: none;
   border: none;
   border-top: 1px solid var(--rule);
-  background: var(--bg-deep);
+  background: var(--surface);
+  border-radius: var(--r-card) var(--r-card) 0 0;
   padding: 8px 0 calc(16px + env(safe-area-inset-bottom));
   max-height: 85dvh;
 }
@@ -1014,6 +1075,7 @@ button.fetiche-chip {
   height: 100dvh;
   max-height: none;
   border: none;
+  border-radius: 0;
   padding: 0;
 }
 .dialogo--completa {
@@ -1031,7 +1093,6 @@ button.fetiche-chip {
 }
 .dialogo--aviso {
   max-width: 440px;
-  border-top: 3px solid var(--wine);
 }
 .hoja-item {
   display: flex;
@@ -1078,14 +1139,14 @@ button.fetiche-chip {
 }
 .tarjeta-feed__titulo {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: var(--fs-22);
   line-height: 1.2;
   color: var(--text);
 }
 .tarjeta-feed__nick {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: 21px;
   line-height: 1.1;
   color: var(--text);
@@ -1294,7 +1355,7 @@ button.fetiche-chip {
   align-items: baseline;
   gap: 12px;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: var(--fs-22);
   color: var(--text);
 }
@@ -1387,7 +1448,7 @@ button.fetiche-chip {
   25%,
   75% {
     border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(217, 178, 107, 0.35);
+    box-shadow: 0 0 0 3px rgba(242, 238, 232, 0.35);
   }
   50% {
     border-color: var(--rule);
@@ -1965,7 +2026,7 @@ button.fetiche-chip {
 .hero__subtitulo {
   font-family: var(--font-body);
   font-size: var(--fs-18);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   color: var(--text-secondary);
 }
@@ -2045,7 +2106,7 @@ button.fetiche-chip {
 .pilar__titulo {
   margin-top: 20px;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: var(--fs-30);
   line-height: 1.15;
   color: var(--text);
@@ -2054,7 +2115,7 @@ button.fetiche-chip {
   margin-top: 12px;
   font-family: var(--font-body);
   font-size: var(--fs-16);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.65;
   color: var(--text-secondary);
 }
@@ -2210,7 +2271,7 @@ button.fetiche-chip {
   max-width: 440px;
   font-family: var(--font-body);
   font-size: var(--fs-16);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.65;
   color: var(--text-secondary);
 }

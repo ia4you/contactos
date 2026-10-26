@@ -1,4 +1,4 @@
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Instrument_Serif, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import "./theme.css";
 import { Providers } from "./providers";
@@ -6,18 +6,18 @@ import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
 import { CookieConsent } from "./components/CookieConsent";
 
-const cormorant = Cormorant_Garamond({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-cormorant",
-  weight: ["400", "500", "600"],
+  variable: "--font-instrument-serif",
+  weight: "400",
   style: ["normal", "italic"],
   display: "swap",
 });
 
-const jost = Jost({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-jost",
-  weight: ["300", "400", "500"],
+  variable: "--font-instrument-sans",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -77,7 +77,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0f0c0d",
+  themeColor: "#141315",
 };
 
 export default function RootLayout({ children }) {
@@ -92,7 +92,7 @@ export default function RootLayout({ children }) {
     // variable CSS solo puede usarse en el elemento donde existe o sus
     // descendientes. En <body> quedaban fuera de :root y toda la web caía
     // a la fuente del sistema.
-    <html lang="es" className={`${cormorant.variable} ${jost.variable}`}>
+    <html lang="es" className={`${instrumentSerif.variable} ${instrumentSans.variable}`}>
       <body
         style={{ background: "var(--bg)", color: "var(--text)", fontFamily: "var(--font-body)" }}
       >

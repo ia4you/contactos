@@ -15,7 +15,7 @@
   --text: #f2eee8;
   --text-secondary: #bdb6ac;
   --text-muted: #9e978e;
-  --aura: linear-gradient(120deg, #ff8a5b 0%, #e5487f 55%, #8a5cf6 100%);
+  --aura: linear-gradient(120deg, #cc4724 0%, #cc3f78 55%, #7d54e8 100%);
   --pink: #e5487f; /* contadores y punto de notificación */
   --online: #5bd68a;
   --danger: #f08a8a;
@@ -919,7 +919,7 @@ button.fetiche-chip {
   padding: 0 4px;
   border-radius: 9px;
   background: var(--pink);
-  color: var(--on-aura);
+  color: var(--bg);
   font-family: var(--font-body);
   font-size: var(--fs-12);
   font-weight: 700;

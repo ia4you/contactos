@@ -10,6 +10,7 @@ import { FotosTopWidget } from "./FotosTopWidget";
 import { HistoriasFranja } from "./HistoriasFranja";
 import { RecomendadosWidget } from "./RecomendadosWidget";
 import { AhoraOnlineCarrusel } from "./AhoraOnlineCarrusel";
+import { CarruselAfines } from "./CarruselAfines";
 import { MisGruposSidebar } from "./MisGruposSidebar";
 import { FeedNavSidebar } from "./FeedNavSidebar";
 import { EmptyState } from "../components/EmptyState";
@@ -173,6 +174,8 @@ export function FeedShell({ usuario, avatarFilename, activosIsla }) {
         <RecomendadosWidget compacto />
         <MisGruposSidebar />
       </aside>
+
+      <CarruselAfines />
     </div>
   );
 }

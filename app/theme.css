@@ -2698,3 +2698,148 @@ button.fetiche-chip {
   color: var(--danger);
   margin-top: 10px;
 }
+
+/* Carrusel flotante «Gente afín a ti» (muro, tras iniciar sesión) */
+@keyframes carrusel-afines {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.carrusel-afines {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 8px);
+  z-index: 40;
+  padding: 16px 0 12px;
+  background: linear-gradient(180deg, transparent 0%, var(--bg) 14%, var(--bg) 100%);
+  box-shadow: 0 -12px 28px rgba(0, 0, 0, 0.3);
+}
+@media (min-width: 768px) {
+  .carrusel-afines { bottom: 0; }
+}
+.carrusel-afines__cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 10px;
+}
+.carrusel-afines__cab h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  margin: 0;
+}
+.carrusel-afines__cerrar {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.carrusel-afines__ventana {
+  overflow: hidden;
+}
+.carrusel-afines__tira {
+  display: flex;
+  gap: 14px;
+  padding: 4px 20px 10px;
+  width: max-content;
+  animation: carrusel-afines linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .carrusel-afines__ventana { overflow-x: auto; }
+  .carrusel-afines__tira { animation: none; }
+}
+.carrusel-afines__tarjeta {
+  position: relative;
+  flex: none;
+  width: 150px;
+  border-radius: 24px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.carrusel-afines__foto {
+  position: relative;
+  display: block;
+  height: 150px;
+  border-radius: 24px 24px 0 0;
+  background: var(--surface);
+}
+.carrusel-afines__foto img {
+  border-radius: 24px 24px 0 0;
+}
+.carrusel-afines__afinidad {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: var(--r-pill);
+  background: var(--aura);
+  color: var(--on-aura);
+}
+.carrusel-afines__nombre {
+  position: absolute;
+  left: 10px;
+  bottom: -11px;
+  max-width: calc(100% - 20px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: var(--r-pill);
+  background: var(--text);
+  color: var(--bg);
+}
+.carrusel-afines__x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20, 19, 21, 0.6);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.carrusel-afines__pie {
+  padding: 20px 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.carrusel-afines__pie span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.carrusel-afines__like {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--aura);
+  color: var(--on-aura);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}

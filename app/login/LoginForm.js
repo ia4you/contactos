@@ -50,6 +50,9 @@ export function LoginForm() {
       return;
     }
 
+    try {
+      sessionStorage.removeItem("carrusel_afines_visto");
+    } catch {}
     router.push("/feed");
     router.refresh();
   }

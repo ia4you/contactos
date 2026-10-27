@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { limpiarTexto, motivoRechazo, generarTextoEditorial } from "../lib/editorial-ia.js";
+import { limpiarTexto, motivoRechazo, generarTextoEditorial, LUGARES } from "../lib/editorial-ia.js";
 
 test("limpiarTexto quita comillas y prefijos", () => {
   assert.equal(limpiarTexto('  "Post: Sé sincero/a en tu perfil."  '), "Sé sincero/a en tu perfil.");
@@ -17,4 +17,24 @@ test("sin GROQ_API_KEY devuelve error en vez de lanzar", async () => {
   delete process.env.GROQ_API_KEY;
   const r = await generarTextoEditorial(1);
   assert.match(r.error, /GROQ_API_KEY/);
+});
+
+const BASE = "Un martes de viento con el paseo casi vacío da para charlar sin prisa, y para escribir a alguien con algo concreto del perfil.";
+
+test("motivoRechazo: emojis, primera persona y lugares", () => {
+  assert.equal(motivoRechazo(BASE), null);
+  assert.equal(motivoRechazo("¿Qué detalle te hace sentir cómodo al conocer a alguien? Cuéntanoslo en comentarios, con calma y sin presiones de ningún tipo."), null);
+  assert.equal(motivoRechazo(BASE + " 🌅"), "emoji");
+  assert.equal(motivoRechazo(BASE + " ;)"), "emoji");
+  assert.equal(motivoRechazo(BASE + " Suelta un mensaje y quedamos."), "primera persona de la cuenta");
+  assert.match(motivoRechazo(BASE + " Hay un plan en el Charco de San Lorenzo."), /lugar no válido/);
+  assert.equal(motivoRechazo(`Un paseo por Las Canteras sin prisa, y luego escribir a alguien con algo concreto del perfil. Así empieza bien.`, "Las Canteras"), null);
+  assert.equal(motivoRechazo(BASE, "Las Canteras"), "lugar no incluido tal cual");
+});
+
+test("hay 16 lugares, 2 por cada una de las 8 islas", () => {
+  const por = {};
+  for (const l of LUGARES) por[l.isla] = (por[l.isla] || 0) + 1;
+  assert.equal(LUGARES.length, 16);
+  assert.deepEqual(Object.values(por), Array(8).fill(2));
 });

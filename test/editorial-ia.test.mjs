@@ -7,10 +7,10 @@ test("limpiarTexto quita comillas y prefijos", () => {
 });
 
 test("motivoRechazo filtra longitud y palabras prohibidas", () => {
-  assert.equal(motivoRechazo("Sé tú mismo/a desde el primer mensaje, siempre."), null);
+  assert.equal(motivoRechazo("Sé tú mismo/a desde el primer mensaje, siempre. Un perfil sincero ahorra malentendidos y hace que las conversaciones empiecen mejor."), null);
   assert.equal(motivoRechazo("Hola"), "demasiado corto");
-  assert.equal(motivoRechazo("a".repeat(300)), "demasiado largo");
-  assert.equal(motivoRechazo("Encuentros garantizados para todos los miembros."), "palabra prohibida");
+  assert.equal(motivoRechazo("a".repeat(400)), "demasiado largo");
+  assert.equal(motivoRechazo("Encuentros garantizados para todos los miembros de la comunidad, sin excepción y sin necesidad de escribir nada antes."), "palabra prohibida");
 });
 
 test("sin GROQ_API_KEY devuelve error en vez de lanzar", async () => {

@@ -21,9 +21,11 @@ export async function POST(req) {
 
   // Modo prueba: ?probar=1 genera un texto con Groq y lo devuelve sin publicar
   // ni tocar nada (gasta una petición a Groq).
-  if (new URL(req.url).searchParams.get("probar") === "1") {
+  const params = new URL(req.url).searchParams;
+  if (params.get("probar") === "1") {
+    const cat = params.get("categoria"); // 0-4, opcional
     const { rows } = await query(`SELECT id FROM users WHERE email = 'oficial@contactos.turel.es'`);
-    return NextResponse.json({ prueba: await generarTextoEditorial(rows[0]?.id) });
+    return NextResponse.json({ prueba: await generarTextoEditorial(rows[0]?.id, cat === null ? undefined : Number(cat)) });
   }
 
   const publicacion = await publicarEditorialDelDia();

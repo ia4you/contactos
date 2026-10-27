@@ -7,6 +7,7 @@ import { Heart, MessageCircle, X, Users } from "lucide-react";
 import { ISLANDS, PROFILE_TYPES, avatarSrc } from "@/lib/constants";
 import { tiempoRelativo } from "@/lib/tiempo";
 import { mostrarPuntoOnline } from "@/lib/online";
+import { UsuarioBadge } from "../components/UsuarioBadge";
 import { PuntoOnline } from "../components/PuntoOnline";
 import { useConfirmar } from "../components/Confirmar";
 import { FechaEvento } from "../components/FechaEvento";
@@ -48,7 +49,8 @@ function ImagenFeed({ src, aspecto = "16 / 9", protegida, onDoubleClick, childre
         src={src}
         alt=""
         fill
-        unoptimized={false}
+        // /editorial no pasa por el optimizador: su petición interna no lleva la cookie de edad (middleware).
+        unoptimized={src.startsWith("/editorial/")}
         draggable={protegida ? false : undefined}
         onContextMenu={protegida ? (e) => e.preventDefault() : undefined}
         style={{ objectFit: "cover" }}
@@ -58,7 +60,7 @@ function ImagenFeed({ src, aspecto = "16 / 9", protegida, onDoubleClick, childre
   );
 }
 
-function CabeceraUsuario({ userId, nick, profileType, island, avatarFilename, tiempo, lastActive, showLastSeen }) {
+function CabeceraUsuario({ userId, nick, profileType, island, avatarFilename, tiempo, lastActive, showLastSeen, badgeEspecial }) {
   const src = avatarSrc(userId, avatarFilename, profileType);
   const online = mostrarPuntoOnline({ last_active: lastActive, show_last_seen: showLastSeen });
   return (
@@ -73,6 +75,7 @@ function CabeceraUsuario({ userId, nick, profileType, island, avatarFilename, ti
         <Link href={`/perfil/${nick}`} className="tarjeta-feed__nick">
           {nick}
         </Link>
+        {badgeEspecial && <UsuarioBadge badgeEspecial={badgeEspecial} style={{ position: "static", marginLeft: 8, verticalAlign: "middle" }} />}
         <p className="meta" style={{ marginTop: 2 }}>
           {ISLAND_LABEL[island]}
           {tiempo && ` · ${tiempo}`}
@@ -352,6 +355,7 @@ export function PublicacionCard({ publicacion, usuarioActualId, onEliminar }) {
           tiempo={tiempoRelativo(p.created_at)}
           lastActive={p.last_active}
           showLastSeen={p.show_last_seen}
+          badgeEspecial={p.badge_especial}
         />
         {esPropia && (
           <button type="button" onClick={eliminar} aria-label="Eliminar publicación" className="icon-btn">
@@ -369,7 +373,7 @@ export function PublicacionCard({ publicacion, usuarioActualId, onEliminar }) {
         <p style={{ marginTop: 14, fontSize: 17, lineHeight: 1.6, color: "var(--text)", whiteSpace: "pre-wrap" }}>{p.contenido}</p>
       ) : (
         <>
-          <ImagenFeed src={`/uploads/${p.user_id}/${p.photo_filename}`} aspecto="4 / 3" protegida onDoubleClick={likeDobleClick}>
+          <ImagenFeed src={avatarSrc(p.user_id, p.photo_filename)} aspecto="4 / 3" protegida onDoubleClick={likeDobleClick}>
             {corazon > 0 && (
               <div
                 key={corazon}

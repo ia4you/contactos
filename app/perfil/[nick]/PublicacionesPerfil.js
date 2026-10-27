@@ -50,10 +50,10 @@ function TarjetaPublicacion({ publicacion, usuario, avatarFilename }) {
           <>
             <div style={{ position: "relative", width: "100%", aspectRatio: "4 / 3", overflow: "hidden" }}>
               <Image sizes="(max-width: 720px) 100vw, 680px"
-                src={`/uploads/${usuario.id}/${p.photo_filename}`}
+                src={avatarSrc(usuario.id, p.photo_filename)}
                 alt=""
                 fill
-                unoptimized={false}
+                unoptimized={p.photo_filename.startsWith("/editorial/")}
                 draggable={false}
                 onContextMenu={(e) => e.preventDefault()}
                 style={{ objectFit: "cover" }}

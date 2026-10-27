@@ -23,9 +23,9 @@ export async function POST(req) {
   // ni tocar nada (gasta una petición a Groq).
   const params = new URL(req.url).searchParams;
   if (params.get("probar") === "1") {
-    const cat = params.get("categoria"); // 0-4, opcional
+    const cat = params.get("categoria"); // 0-4, opcional; también ?lugar=<nombre exacto de la lista> (solo categoría 3)
     const { rows } = await query(`SELECT id FROM users WHERE email = 'oficial@contactos.turel.es'`);
-    return NextResponse.json({ prueba: await generarTextoEditorial(rows[0]?.id, cat === null ? undefined : Number(cat)) });
+    return NextResponse.json({ prueba: await generarTextoEditorial(rows[0]?.id, cat === null ? undefined : Number(cat), params.get("lugar") || undefined) });
   }
 
   const publicacion = await publicarEditorialDelDia();

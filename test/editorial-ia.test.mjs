@@ -24,12 +24,16 @@ const BASE = "Un martes de viento con el paseo casi vacío da para charlar sin p
 test("motivoRechazo: emojis, primera persona y lugares", () => {
   assert.equal(motivoRechazo(BASE), null);
   assert.equal(motivoRechazo("¿Qué detalle te hace sentir cómodo al conocer a alguien? Cuéntanoslo en comentarios, con calma y sin presiones de ningún tipo."), null);
+  assert.equal(motivoRechazo(BASE + " Y muestra tu documento si te lo piden."), "menciona verificación o documentos");
+  assert.equal(motivoRechazo(BASE + " Y pasea por sus callecitas."), "giro cursi prohibido");
   assert.equal(motivoRechazo(BASE + " 🌅"), "emoji");
   assert.equal(motivoRechazo(BASE + " ;)"), "emoji");
   assert.equal(motivoRechazo(BASE + " Suelta un mensaje y quedamos."), "primera persona de la cuenta");
   assert.match(motivoRechazo(BASE + " Hay un plan en el Charco de San Lorenzo."), /lugar no válido/);
   assert.equal(motivoRechazo(`Un paseo por Las Canteras sin prisa, y luego escribir a alguien con algo concreto del perfil. Así empieza bien.`, "Las Canteras"), null);
   assert.equal(motivoRechazo(BASE, "Las Canteras"), "lugar no incluido tal cual");
+  assert.equal(motivoRechazo("Una mañana en la playa de Santa Cruz de La Palma invita a charlar con calma, y a escribir a alguien con algo concreto del perfil.", "Santa Cruz de La Palma"), "llama playa a un sitio que no lo es");
+  assert.equal(motivoRechazo("Un paseo por Santa Cruz de La Palma invita a charlar con calma, y a escribir a alguien con algo concreto de su perfil.", "Santa Cruz de La Palma"), null);
 });
 
 test("hay 16 lugares, 2 por cada una de las 8 islas", () => {

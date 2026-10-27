@@ -76,6 +76,7 @@ export function CarruselAfines() {
         onPointerEnter={() => setPausa(true)}
         onPointerLeave={() => setPausa(false)}
         onTouchStart={() => setPausa(true)}
+        onTouchEnd={() => setTimeout(() => setPausa(false), 3000)}
       >
         <div
           className="carrusel-afines__tira"

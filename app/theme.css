@@ -2743,11 +2743,11 @@ button.fetiche-chip {
 }
 .carrusel-afines__ventana {
   overflow: hidden;
+  padding-left: 20px;
 }
 .carrusel-afines__tira {
   display: flex;
-  gap: 14px;
-  padding: 4px 20px 10px;
+  padding: 4px 0 10px;
   width: max-content;
   animation: carrusel-afines linear infinite;
 }
@@ -2759,6 +2759,7 @@ button.fetiche-chip {
   position: relative;
   flex: none;
   width: 150px;
+  margin-right: 14px;
   border-radius: 24px;
   background: var(--surface-2);
   border: 1px solid var(--line);

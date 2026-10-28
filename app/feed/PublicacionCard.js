@@ -10,6 +10,7 @@ import { mostrarPuntoOnline } from "@/lib/online";
 import { UsuarioBadge } from "../components/UsuarioBadge";
 import { PuntoOnline } from "../components/PuntoOnline";
 import { useConfirmar } from "../components/Confirmar";
+import ImagenEvento from "../components/ImagenEvento";
 import { FechaEvento } from "../components/FechaEvento";
 
 const ISLAND_LABEL = Object.fromEntries(ISLANDS.map((i) => [i.value, i.label]));
@@ -41,7 +42,18 @@ function BotonEliminar({ onClick }) {
 
 // `protegida`: fotos de usuarios, clubs y blog llevan la anticopia
 // (sin menú contextual ni arrastre).
-function ImagenFeed({ src, aspecto = "16 / 9", protegida, onDoubleClick, children }) {
+function ImagenFeed({ src, aspecto = "16 / 9", protegida, onDoubleClick, children, contener }) {
+  if (contener) {
+    return (
+      <ImagenEvento
+        className="tarjeta-feed__media"
+        src={src}
+        sizes="(max-width: 720px) 100vw, 680px"
+        draggable={protegida ? false : undefined}
+        onContextMenu={protegida ? (e) => e.preventDefault() : undefined}
+      />
+    );
+  }
   return (
     <div className="tarjeta-feed__media" style={{ aspectRatio: aspecto }} onDoubleClick={onDoubleClick}>
       <Image
@@ -158,7 +170,7 @@ export function EventoCardFeed({ evento, usuarioActualId, onEliminar }) {
 
   return (
     <TarjetaFeed etiqueta={`Evento · ${TIPO_EVENTO_LABEL[evento.tipo]}`}>
-      {evento.foto && <ImagenFeed src={`/uploads/eventos/${evento.foto}`} />}
+      {evento.foto && <ImagenFeed contener src={`/uploads/eventos/${evento.foto}`} />}
       <CuerpoEvento iso={evento.fecha_evento}>
         <h3 className="tarjeta-feed__titulo">{evento.titulo}</h3>
         <p className="meta" style={{ marginTop: 6 }}>

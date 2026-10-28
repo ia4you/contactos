@@ -1,5 +1,6 @@
 "use client";
 
+import ImagenEvento from "../components/ImagenEvento";
 import { useEffect, useRef, useState } from "react";
 import { SelectorArchivo } from "../components/SelectorArchivo";
 import { ISLANDS } from "@/lib/constants";
@@ -170,10 +171,7 @@ export function CrearEventoModal({ eventoExistente, islaPorDefecto, onClose, onG
             <span className="label-field">Foto (opcional)</span>
             {previewUrl ? (
               <div>
-                <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", overflow: "hidden", border: "1px solid var(--line)", borderRadius: "var(--r-foto)" }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={previewUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                </div>
+                <ImagenEvento sizes="480px" src={previewUrl} unoptimized style={{ border: "1px solid var(--line)", borderRadius: "var(--r-foto)" }} />
                 <button type="button" onClick={quitarArchivo} className="btn-outline-gold" style={{ marginTop: 8, fontSize: 12, padding: "6px 14px" }}>
                   Quitar foto
                 </button>

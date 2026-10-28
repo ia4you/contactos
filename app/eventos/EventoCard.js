@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ImagenEvento from "../components/ImagenEvento";
 import Link from "next/link";
 import { ISLANDS } from "@/lib/constants";
 import { FechaEvento } from "../components/FechaEvento";
@@ -32,9 +33,7 @@ export function EventoCard({ evento, onAsistir, esPasado, esPropio, onEditar, on
       )}
 
       {evento.foto && (
-        <div style={{ position: "relative", width: "100%", maxWidth: 480, aspectRatio: "16 / 9", overflow: "hidden", marginTop: 4 }}>
-          <Image sizes="(max-width: 719px) 100vw, 480px" src={`/uploads/eventos/${evento.foto}`} alt="" fill unoptimized={false} style={{ objectFit: "cover" }} />
-        </div>
+        <ImagenEvento sizes="(max-width: 719px) 100vw, 480px" src={`/uploads/eventos/${evento.foto}`} style={{ maxWidth: 480, marginTop: 4 }} />
       )}
 
       <p style={{ fontFamily: "var(--font-body)", fontSize: 12, color: "var(--text-muted)" }}>

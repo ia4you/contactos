@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import ImagenEvento from "../../components/ImagenEvento";
 import Link from "next/link";
 import { ISLANDS, avatarSrc } from "@/lib/constants";
 import { notFound } from "next/navigation";
@@ -91,9 +92,7 @@ export function EventoDetalleShell({ eventoId }) {
       </header>
 
       {evento.foto && (
-        <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", overflow: "hidden", marginTop: 28 }}>
-          <Image sizes="(max-width: 700px) 100vw, 700px" src={`/uploads/eventos/${evento.foto}`} alt="" fill unoptimized={false} style={{ objectFit: "cover" }} />
-        </div>
+        <ImagenEvento sizes="(max-width: 700px) 100vw, 700px" src={`/uploads/eventos/${evento.foto}`} style={{ marginTop: 28 }} />
       )}
 
       {evento.descripcion && (

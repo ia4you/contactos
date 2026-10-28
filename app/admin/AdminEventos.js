@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import ImagenEvento from "..//components/ImagenEvento";
 import { ISLANDS } from "@/lib/constants";
 import { EmptyState } from "../components/EmptyState";
 import { useConfirmar } from "../components/Confirmar";
@@ -203,9 +204,7 @@ export function AdminEventos() {
           </label>
           {fotoVisible && (
             <div>
-              <div style={{ position: "relative", width: 240, aspectRatio: "16 / 9", overflow: "hidden", border: "1px solid var(--line)", borderRadius: "var(--r-foto)" }}>
-                <Image sizes="240px" src={previewUrl || `/uploads/eventos/${form.foto}`} alt="" fill unoptimized style={{ objectFit: "cover" }} />
-              </div>
+              <ImagenEvento sizes="240px" src={previewUrl || `/uploads/eventos/${form.foto}`} unoptimized style={{ width: 240, border: "1px solid var(--line)", borderRadius: "var(--r-foto)" }} />
               {!previewUrl && form.id && (
                 <button type="button" onClick={() => setQuitarFoto(true)} className="btn-outline-gold" style={{ marginTop: 8, fontSize: 12, padding: "6px 12px" }}>
                   Quitar imagen

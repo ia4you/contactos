@@ -246,7 +246,7 @@ export function ClubDetalleShell({ slug }) {
   const conFoto = Boolean(club.foto1);
 
   return (
-    <div style={{ maxWidth: 900, margin: "0 auto", padding: "40px 24px 80px" }}>
+    <div style={{ maxWidth: 1200, margin: "0 auto", padding: "40px 24px 80px" }}>
       <div className={conFoto ? "club-ficha club-ficha--foto" : "club-ficha"}>
         {conFoto && (
           // Foto entera (contain), nunca recortada: el sobrante lo rellena el fondo oscuro.
@@ -255,7 +255,7 @@ export function ClubDetalleShell({ slug }) {
               style={{ position: "relative", width: "100%", height: "100%" }}
             >
               <Image
-                sizes="(max-width: 600px) 100vw, 640px"
+                sizes="(max-width: 600px) 100vw, 720px"
                 src={club.foto1}
                 alt=""
                 fill

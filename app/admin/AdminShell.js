@@ -6,6 +6,7 @@ import { AdminUsuarios } from "./AdminUsuarios";
 import { AdminDenuncias } from "./AdminDenuncias";
 import { AdminBlog } from "./AdminBlog";
 import { AdminEventos } from "./AdminEventos";
+import { AdminClubs } from "./AdminClubs";
 import { AdminVerificacionEmail } from "./AdminVerificacionEmail";
 
 const TABS = [
@@ -13,6 +14,7 @@ const TABS = [
   { id: "usuarios", label: "Usuarios" },
   { id: "denuncias", label: "Denuncias" },
   { id: "eventos", label: "Eventos" },
+  { id: "clubs", label: "Clubs" },
   { id: "blog", label: "Blog" },
   { id: "verificacion", label: "Verificación email" },
 ];
@@ -45,6 +47,7 @@ export function AdminShell() {
         {tab === "usuarios" && <AdminUsuarios />}
         {tab === "denuncias" && <AdminDenuncias />}
         {tab === "eventos" && <AdminEventos />}
+        {tab === "clubs" && <AdminClubs />}
         {tab === "blog" && <AdminBlog />}
         {tab === "verificacion" && <AdminVerificacionEmail />}
       </div>

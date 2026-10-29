@@ -18,9 +18,9 @@ export async function GET(req, { params }) {
   const { rows: clubRows } = await query(
     esNumerico
       ? `SELECT id, nombre, slug, isla, descripcion, direccion, horario, telefono, email, web, foto1, foto2, foto3, destacado
-           FROM clubs WHERE id = $1 AND activo = true`
+           FROM clubs WHERE id = $1 AND activo = true AND deleted_at IS NULL`
       : `SELECT id, nombre, slug, isla, descripcion, direccion, horario, telefono, email, web, foto1, foto2, foto3, destacado
-           FROM clubs WHERE slug = $1 AND activo = true`,
+           FROM clubs WHERE slug = $1 AND activo = true AND deleted_at IS NULL`,
     [params.id]
   );
   const club = clubRows[0];

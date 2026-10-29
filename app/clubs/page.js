@@ -7,13 +7,13 @@ import { ClubsShell } from "./ClubsShell";
 // forma estática (mismo motivo que app/sitemap.js).
 export const dynamic = "force-dynamic";
 
-export default async function ClubsPage({ searchParams }) {
+export default async function ClubsPage() {
   const { rows: clubs } = await query(
     `SELECT id, nombre, slug, isla, descripcion, horario, foto1, destacado
        FROM clubs
-      WHERE activo = true
+      WHERE activo = true AND deleted_at IS NULL
       ORDER BY destacado DESC, id ASC`
   );
 
-  return <ClubsShell clubs={clubs} proximamenteSlug={searchParams?.club} />;
+  return <ClubsShell clubs={clubs} />;
 }

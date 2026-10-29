@@ -113,7 +113,7 @@ export async function GET(req) {
             c.id AS club_id, c.nombre AS club_nombre, c.slug AS club_slug, c.isla
        FROM club_eventos ce
        JOIN clubs c ON c.id = ce.club_id
-      WHERE ce.fecha_evento > now() AND c.activo = true
+      WHERE ce.fecha_evento > now() AND c.activo = true AND c.deleted_at IS NULL
       ORDER BY (c.isla = $1) DESC, ce.created_at DESC
       LIMIT 200`,
     [viewer.island]

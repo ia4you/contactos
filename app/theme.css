@@ -2091,12 +2091,48 @@ button.fetiche-chip {
   }
 }
 
-@media (max-width: 900px) {
-  .club-detalle-layout {
-    flex-direction: column !important;
+/* Ficha de club: una tarjeta; con foto, dos columnas (foto entera a la izquierda). */
+.club-ficha {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+.club-ficha--foto {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.club-ficha-foto {
+  background: var(--bg);
+  padding: 18px;
+  min-height: 360px;
+}
+.club-ficha-texto {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.club-ficha-isla {
+  display: inline-flex;
+  padding: 6px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+@media (max-width: 600px) {
+  .club-ficha--foto {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .club-detalle-galeria {
-    width: 100% !important;
+  .club-ficha-foto {
+    min-height: 0;
+    height: 280px;
+  }
+  .club-ficha-texto {
+    padding: 24px 20px;
   }
 }
 

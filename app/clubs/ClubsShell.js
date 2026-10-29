@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Martini } from "lucide-react";
@@ -8,92 +8,61 @@ import { ISLANDS } from "@/lib/constants";
 
 const ISLAND_LABEL = Object.fromEntries(ISLANDS.map((i) => [i.value, i.label]));
 
-// Solo estas 5 tienen clubs — no tiene sentido ofrecer un filtro para
-// La Gomera, El Hierro o La Graciosa cuando ninguno de los 9 clubs está ahí.
-const FILTROS_ISLA = [
-  { value: "todas", label: "Todas" },
-  { value: "gran_canaria", label: "Gran Canaria" },
-  { value: "tenerife", label: "Tenerife" },
-  { value: "lanzarote", label: "Lanzarote" },
-  { value: "fuerteventura", label: "Fuerteventura" },
-  { value: "la_palma", label: "La Palma" },
-];
+// Los clubs ahora los da de alta el admin en cualquier isla: el filtro ofrece las 8.
+const FILTROS_ISLA = [{ value: "todas", label: "Todas" }, ...ISLANDS];
 
-function ModalProximamente({ club, onClose }) {
-  return (
-    <div
-      style={{ position: "fixed", inset: 0, zIndex: 100, background: "var(--veil-strong)", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}
-      onClick={onClose}
-    >
-      <div
-        style={{ width: "100%", maxWidth: 420, background: "var(--surface)", border: "1px solid var(--border-gold)", padding: 28, textAlign: "center" }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <h3 className="heading" style={{ fontSize: 22, color: "var(--text)" }}>
-          {club.nombre}
-        </h3>
-        <p style={{ marginTop: 14, fontFamily: "var(--font-body)", fontSize: 14, color: "var(--text-secondary)" }}>
-          Próximamente — estamos recopilando información de este club.
-        </p>
-        <button type="button" onClick={onClose} className="btn-outline-gold" style={{ marginTop: 22 }}>
-          Entendido
-        </button>
-      </div>
-    </div>
-  );
-}
+const PILDORA_DESTACADO = {
+  display: "inline-block",
+  fontFamily: "var(--font-body)",
+  background: "var(--aura)",
+  color: "#fff",
+  fontSize: 12,
+  fontWeight: 600,
+  letterSpacing: "0.04em",
+  padding: "6px 14px",
+  borderRadius: 999,
+};
 
-function TarjetaDestacada({ club }) {
+// Con foto: caja de 260 px a todo el ancho (cover; las fotos de club ya vienen
+// bien encuadradas, a diferencia de los flyers de eventos). Sin foto: solo texto.
+function TarjetaClub({ club }) {
   return (
     <Link
       href={`/clubs/${club.slug}`}
-      className="destacada"
+      className={club.destacado ? "destacada" : undefined}
       style={{
-        position: "relative",
-        aspectRatio: "16 / 9",
         display: "flex",
         flexDirection: "column",
-        justifyContent: "flex-end",
-        padding: 28,
+        background: "var(--surface)",
+        border: "1px solid var(--line)",
+        borderRadius: "var(--r-card)",
         overflow: "hidden",
         textDecoration: "none",
-        border: "1px solid var(--border-gold)",
       }}
     >
-      <Image sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" src={club.foto1} alt="" fill unoptimized={false} style={{ objectFit: "cover" }} />
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, var(--veil-soft) 0%, var(--veil-solid) 100%)" }} />
-
-      <div style={{ position: "relative" }}>
-        <span
-          style={{
-            display: "inline-block",
-            fontFamily: "var(--font-body)",
-            background: "var(--gold)",
-            color: "var(--bg)",
-            fontSize: 12,
-            letterSpacing: "0.04em",
-            padding: "4px 10px",
-            marginBottom: 12,
-          }}
-        >
-          Destacado
-        </span>
-
-        <h2 className="heading" style={{ fontSize: 30, color: "var(--text)" }}>
-          {club.nombre}
-        </h2>
-
-        <div style={{ marginTop: 8 }}>
-          <span className="badge-gold">{ISLAND_LABEL[club.isla]}</span>
+      {club.foto1 && (
+        <div style={{ position: "relative", height: 260, flexShrink: 0, background: "var(--surface-2, var(--surface))" }}>
+          <Image sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" src={club.foto1} alt="" fill style={{ objectFit: "cover" }} />
+          {club.destacado && <span style={{ ...PILDORA_DESTACADO, position: "absolute", top: 16, left: 16 }}>Destacado</span>}
         </div>
-
+      )}
+      <div style={{ padding: 24, display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
+        {!club.foto1 && (
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <Martini size={22} color="var(--text-secondary)" />
+            {club.destacado && <span style={PILDORA_DESTACADO}>Destacado</span>}
+          </div>
+        )}
+        <span style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "var(--text-muted)" }}>{ISLAND_LABEL[club.isla]}</span>
+        <h3 className="heading" style={{ fontSize: 24, color: "var(--text)" }}>
+          {club.nombre}
+        </h3>
         {club.descripcion && (
           <p
             style={{
-              marginTop: 10,
-              maxWidth: 520,
               fontFamily: "var(--font-body)",
               fontSize: 14,
+              lineHeight: 1.5,
               color: "var(--text-secondary)",
               display: "-webkit-box",
               WebkitLineClamp: 2,
@@ -104,74 +73,32 @@ function TarjetaDestacada({ club }) {
             {club.descripcion}
           </p>
         )}
-
-        {club.horario && (
-          <p style={{ marginTop: 8, fontFamily: "var(--font-body)", fontSize: 12, color: "var(--text-muted)" }}>{club.horario}</p>
+        {club.horario && !club.foto1 && (
+          <p style={{ fontFamily: "var(--font-body)", fontSize: 12, color: "var(--text-muted)" }}>{club.horario}</p>
         )}
-
-        <span className="btn-gold" style={{ display: "inline-block", marginTop: 16 }}>
-          Ver club
+        <span
+          style={{
+            marginTop: "auto",
+            paddingTop: 6,
+            alignSelf: "flex-start",
+            fontFamily: "var(--font-body)",
+            fontSize: 14,
+            fontWeight: 600,
+            background: "var(--aura)",
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
+            color: "transparent",
+          }}
+        >
+          Ver más información →
         </span>
       </div>
     </Link>
   );
 }
 
-function TarjetaClub({ club, onVerMas }) {
-  const esImplementado = club.slug === "club-ebano";
-
-  const contenido = (
-    <>
-      <Martini size={22} color="var(--gold)" />
-      <h3 className="heading" style={{ marginTop: 12, fontSize: 22, color: "var(--gold)" }}>
-        {club.nombre}
-      </h3>
-      <div style={{ marginTop: 8 }}>
-        <span className="badge-gold">{ISLAND_LABEL[club.isla]}</span>
-      </div>
-      {club.horario && (
-        <p style={{ marginTop: 8, fontFamily: "var(--font-body)", fontSize: 12, color: "var(--text-muted)" }}>{club.horario}</p>
-      )}
-      <span style={{ display: "inline-block", marginTop: 14, fontFamily: "var(--font-body)", fontSize: 12, color: "var(--gold)" }}>
-        Ver más información →
-      </span>
-    </>
-  );
-
-  const estiloTarjeta = {
-    display: "block",
-    background: "var(--surface)",
-    border: "1px solid var(--line)",
-    borderRadius: "var(--r-foto)",
-    padding: 20,
-    textDecoration: "none",
-    cursor: "pointer",
-  };
-
-  if (esImplementado) {
-    return (
-      <Link href={`/clubs/${club.slug}`} style={estiloTarjeta}>
-        {contenido}
-      </Link>
-    );
-  }
-
-  return (
-    <button type="button" onClick={() => onVerMas(club)} style={{ ...estiloTarjeta, textAlign: "left", width: "100%" }}>
-      {contenido}
-    </button>
-  );
-}
-
-export function ClubsShell({ clubs, proximamenteSlug }) {
+export function ClubsShell({ clubs }) {
   const [islaFiltro, setIslaFiltro] = useState("todas");
-  const [modalClub, setModalClub] = useState(null);
-
-  useEffect(() => {
-    if (!proximamenteSlug) return;
-    const club = clubs.find((c) => c.slug === proximamenteSlug);
-    if (club) setModalClub(club);
-  }, [proximamenteSlug, clubs]);
 
   const destacado = clubs.find((c) => c.destacado);
   const normales = clubs.filter((c) => !c.destacado);
@@ -202,9 +129,9 @@ export function ClubsShell({ clubs, proximamenteSlug }) {
       </div>
 
       <div className="clubs-grid" style={{ marginTop: 32 }}>
-        {destacadoVisible && <TarjetaDestacada club={destacado} />}
+        {destacadoVisible && <TarjetaClub club={destacado} />}
         {normalesFiltrados.map((club) => (
-          <TarjetaClub key={club.id} club={club} onVerMas={setModalClub} />
+          <TarjetaClub key={club.id} club={club} />
         ))}
       </div>
 
@@ -213,8 +140,6 @@ export function ClubsShell({ clubs, proximamenteSlug }) {
           No hay clubs en esta isla todavía.
         </p>
       )}
-
-      {modalClub && <ModalProximamente club={modalClub} onClose={() => setModalClub(null)} />}
     </div>
   );
 }

@@ -28,9 +28,16 @@ export async function GET(req) {
   await query(`DELETE FROM email_tokens WHERE token = $1`, [token]);
 
   if (!yaVerificado) {
+    // Post con la foto de perfil (la del registro). Si el usuario no tuviera
+    // avatar aprobado, se publica solo el texto como antes.
+    const { rows: avatarRows } = await query(
+      `SELECT id FROM photos WHERE user_id = $1 AND is_avatar = true AND status = 'approved' LIMIT 1`,
+      [fila.user_id]
+    );
+    const photoId = avatarRows[0]?.id ?? null;
     await query(
-      `INSERT INTO publicaciones (user_id, tipo, contenido) VALUES ($1, 'texto', $2)`,
-      [fila.user_id, "¡Acabo de unirme a Contactos! 👋"]
+      `INSERT INTO publicaciones (user_id, tipo, contenido, photo_id) VALUES ($1, $2, $3, $4)`,
+      [fila.user_id, photoId ? "foto" : "texto", "¡Acabo de unirme a Contactos! 👋", photoId]
     );
   }
 

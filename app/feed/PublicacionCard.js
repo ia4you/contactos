@@ -13,6 +13,8 @@ import { useConfirmar } from "../components/Confirmar";
 import ImagenEvento from "../components/ImagenEvento";
 import { FechaEvento } from "../components/FechaEvento";
 import { RelatoCuerpo } from "../components/RelatoCuerpo";
+import { EditarRelato } from "../components/EditarRelato";
+import { RELATO_EXTRACTO_SQL } from "@/lib/relatos";
 
 const ISLAND_LABEL = Object.fromEntries(ISLANDS.map((i) => [i.value, i.label]));
 const PROFILE_TYPE_LABEL = Object.fromEntries(PROFILE_TYPES.map((p) => [p.value, p.label]));
@@ -284,6 +286,9 @@ export function PublicacionCard({ publicacion, usuarioActualId, onEliminar, comp
   const [enviandoComentario, setEnviandoComentario] = useState(false);
   const [errorComentario, setErrorComentario] = useState("");
   const [eliminada, setEliminada] = useState(false);
+  const [editando, setEditando] = useState(false);
+  // Tras editar se sustituye lo que vino de la lista (y se recorta como en SQL).
+  const [relatoEditado, setRelatoEditado] = useState(null);
 
   const esPropia = String(p.user_id) === String(usuarioActualId);
 
@@ -370,6 +375,11 @@ export function PublicacionCard({ publicacion, usuarioActualId, onEliminar, comp
           showLastSeen={p.show_last_seen}
           badgeEspecial={p.badge_especial}
         />
+        {esPropia && p.tipo === "relato" && !editando && (
+          <button type="button" onClick={() => setEditando(true)} className="btn-outline-gold" style={{ marginLeft: "auto" }}>
+            Editar
+          </button>
+        )}
         {esPropia && (
           <button type="button" onClick={eliminar} aria-label="Eliminar publicación" className="icon-btn">
             <X size={18} />
@@ -382,8 +392,17 @@ export function PublicacionCard({ publicacion, usuarioActualId, onEliminar, comp
           {p.titulo}
         </h3>
       )}
-      {p.tipo === "relato" ? (
-        <RelatoCuerpo id={p.id} contenido={p.contenido} imagen={p.imagen} completo={completo} />
+      {p.tipo === "relato" && editando ? (
+        <EditarRelato
+          id={p.id}
+          onCancelar={() => setEditando(false)}
+          onGuardado={(r) => {
+            setRelatoEditado({ contenido: completo ? r.contenido : r.contenido.slice(0, RELATO_EXTRACTO_SQL), imagen: r.imagen });
+            setEditando(false);
+          }}
+        />
+      ) : p.tipo === "relato" ? (
+        <RelatoCuerpo id={p.id} contenido={(relatoEditado ?? p).contenido} imagen={(relatoEditado ?? p).imagen} completo={completo} />
       ) : p.tipo === "texto" ? (
         <p style={{ marginTop: 14, fontSize: 17, lineHeight: 1.6, color: "var(--text)", whiteSpace: "pre-wrap" }}>{p.contenido}</p>
       ) : (

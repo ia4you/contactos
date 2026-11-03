@@ -49,6 +49,7 @@ export async function middleware(req) {
     pathname.startsWith("/api") ||
     pathname.startsWith("/icons") ||
     pathname.startsWith("/images") ||
+    pathname.startsWith("/editorial") ||
     pathname.startsWith("/uploads") ||
     pathname.startsWith("/downloads") ||
     pathname === "/manifest.json" ||

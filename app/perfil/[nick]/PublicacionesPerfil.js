@@ -6,6 +6,7 @@ import { ISLANDS, avatarSrc } from "@/lib/constants";
 import { tiempoRelativo } from "@/lib/tiempo";
 import { mostrarPuntoOnline } from "@/lib/online";
 import { PuntoOnline } from "../../components/PuntoOnline";
+import { RelatoCuerpo } from "../../components/RelatoCuerpo";
 
 const ISLAND_LABEL = Object.fromEntries(ISLANDS.map((i) => [i.value, i.label]));
 
@@ -42,7 +43,9 @@ function TarjetaPublicacion({ publicacion, usuario, avatarFilename }) {
       <CabeceraTarjeta usuario={usuario} avatarFilename={avatarFilename} tiempo={tiempoRelativo(p.created_at)} />
 
       <div style={{ marginTop: 16 }}>
-        {p.tipo === "texto" ? (
+        {p.tipo === "relato" ? (
+          <RelatoCuerpo id={p.id} contenido={p.contenido} imagen={p.imagen} />
+        ) : p.tipo === "texto" ? (
           <p style={{ fontFamily: "var(--font-body)", fontSize: 16, color: "var(--text)", whiteSpace: "pre-wrap" }}>
             {p.contenido}
           </p>

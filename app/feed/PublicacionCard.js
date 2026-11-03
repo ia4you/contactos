@@ -12,6 +12,7 @@ import { PuntoOnline } from "../components/PuntoOnline";
 import { useConfirmar } from "../components/Confirmar";
 import ImagenEvento from "../components/ImagenEvento";
 import { FechaEvento } from "../components/FechaEvento";
+import { RelatoCuerpo } from "../components/RelatoCuerpo";
 
 const ISLAND_LABEL = Object.fromEntries(ISLANDS.map((i) => [i.value, i.label]));
 const PROFILE_TYPE_LABEL = Object.fromEntries(PROFILE_TYPES.map((p) => [p.value, p.label]));
@@ -269,7 +270,7 @@ export function GrupoEventoCardFeed({ evento }) {
   );
 }
 
-export function PublicacionCard({ publicacion, usuarioActualId, onEliminar }) {
+export function PublicacionCard({ publicacion, usuarioActualId, onEliminar, completo }) {
   const p = publicacion;
   const confirmar = useConfirmar();
   const [meGusta, setMeGusta] = useState(p.me_gusta);
@@ -381,7 +382,9 @@ export function PublicacionCard({ publicacion, usuarioActualId, onEliminar }) {
           {p.titulo}
         </h3>
       )}
-      {p.tipo === "texto" ? (
+      {p.tipo === "relato" ? (
+        <RelatoCuerpo id={p.id} contenido={p.contenido} imagen={p.imagen} completo={completo} />
+      ) : p.tipo === "texto" ? (
         <p style={{ marginTop: 14, fontSize: 17, lineHeight: 1.6, color: "var(--text)", whiteSpace: "pre-wrap" }}>{p.contenido}</p>
       ) : (
         <>

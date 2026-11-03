@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AVATAR_PLACEHOLDER } from "@/lib/constants";
 import { SelectorArchivo } from "../components/SelectorArchivo";
+import { RELATO_MAX, validarRelato } from "@/lib/relatos";
 
 export function Composer({ usuario, avatarUrl, onPublicado, autoAbrir }) {
   const [expandido, setExpandido] = useState(autoAbrir === "texto" || autoAbrir === "foto");
   const [texto, setTexto] = useState("");
+  const [modoRelato, setModoRelato] = useState(false);
   const [archivo, setArchivo] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [certificado, setCertificado] = useState(false);
@@ -52,6 +54,7 @@ export function Composer({ usuario, avatarUrl, onPublicado, autoAbrir }) {
   function cancelar() {
     quitarArchivo();
     setTexto("");
+    setModoRelato(false);
     setError("");
     setExpandido(false);
   }
@@ -59,7 +62,13 @@ export function Composer({ usuario, avatarUrl, onPublicado, autoAbrir }) {
   async function publicar() {
     setError("");
 
-    if (!archivo && (!texto.trim() || texto.trim().length > 500)) {
+    if (modoRelato) {
+      const errRelato = validarRelato(texto);
+      if (errRelato) {
+        setError(errRelato);
+        return;
+      }
+    } else if (!archivo && (!texto.trim() || texto.trim().length > 500)) {
       setError("El texto debe tener entre 1 y 500 caracteres.");
       return;
     }
@@ -70,7 +79,7 @@ export function Composer({ usuario, avatarUrl, onPublicado, autoAbrir }) {
 
     setPublicando(true);
     const formData = new FormData();
-    formData.append("tipo", archivo ? "foto" : "texto");
+    formData.append("tipo", modoRelato ? "relato" : archivo ? "foto" : "texto");
     formData.append("contenido", texto.trim());
     if (archivo) {
       formData.append("file", archivo);
@@ -112,11 +121,11 @@ export function Composer({ usuario, avatarUrl, onPublicado, autoAbrir }) {
         <div style={{ flex: 1 }}>
           {expandido ? (
             <textarea
-              rows={4}
-              maxLength={500}
+              rows={modoRelato ? 10 : 4}
+              maxLength={modoRelato ? RELATO_MAX : 500}
               value={texto}
               onChange={(e) => setTexto(e.target.value)}
-              placeholder="¿Qué quieres compartir?"
+              placeholder={modoRelato ? "¿Qué te apetece contar?" : "¿Qué quieres compartir?"}
               className="input-field"
               autoFocus
             />
@@ -169,6 +178,12 @@ export function Composer({ usuario, avatarUrl, onPublicado, autoAbrir }) {
             </div>
           )}
 
+          {modoRelato && expandido && (
+            <p className="meta" style={{ marginTop: 6, textAlign: "right" }}>
+              {texto.length} / {RELATO_MAX}
+            </p>
+          )}
+
           {error && (
             <p style={{ marginTop: 10, fontFamily: "var(--font-body)", fontSize: 14, color: "var(--danger)" }}>{error}</p>
           )}
@@ -182,6 +197,14 @@ export function Composer({ usuario, avatarUrl, onPublicado, autoAbrir }) {
                   accept="image/jpeg,image/png,image/webp"
                   onChange={seleccionarArchivo}
                 />
+                <button
+                  type="button"
+                  onClick={() => setModoRelato((v) => !v)}
+                  aria-pressed={modoRelato}
+                  className={modoRelato ? "btn-gold" : "btn-outline-gold"}
+                >
+                  Relato
+                </button>
                 <button type="button" onClick={cancelar} disabled={publicando} className="btn-outline-gold">
                   Cancelar
                 </button>

@@ -8,7 +8,8 @@ import sharp from "sharp";
 import { v4 as uuidv4 } from "uuid";
 import { authOptions } from "@/lib/auth";
 import { query } from "@/lib/db";
-import { directorioSubidasUsuario, MIME_A_EXTENSION, MAX_TAMANO_FOTO } from "@/lib/uploads";
+import { directorioSubidasUsuario, directorioSubidasRelatos, MIME_A_EXTENSION, MAX_TAMANO_FOTO } from "@/lib/uploads";
+import { validarRelato, RELATO_EXTRACTO_SQL } from "@/lib/relatos";
 import { contieneVulgaridad, MENSAJE_RECHAZO } from "@/lib/filtroVulgar";
 import { moderarConGroqEnSegundoPlano } from "@/lib/moderacionIA";
 
@@ -42,7 +43,8 @@ export async function GET(req) {
 
   const sql = `
     SELECT
-      p.id, p.tipo, p.contenido, p.created_at,
+      p.id, p.tipo, p.imagen, p.created_at,
+      CASE WHEN p.tipo = 'relato' THEN left(p.contenido, ${RELATO_EXTRACTO_SQL}) ELSE p.contenido END AS contenido,
       u.id AS user_id, u.nick, u.profile_type, u.island, u.last_active, u.show_last_seen, u.badge_especial,
       (SELECT filename FROM photos WHERE user_id = u.id AND is_avatar = true AND status = 'approved' LIMIT 1) AS avatar_filename,
       ph.filename AS photo_filename,
@@ -207,9 +209,60 @@ export async function POST(req) {
     return Array.isArray(v) ? v[0] : v;
   };
 
-  const tipo = campo("tipo") === "foto" ? "foto" : "texto";
+  const tipoCampo = campo("tipo");
+  const tipo = tipoCampo === "foto" ? "foto" : tipoCampo === "relato" ? "relato" : "texto";
   const contenidoBruto = typeof campo("contenido") === "string" ? campo("contenido").trim() : "";
   const archivo = Array.isArray(files.file) ? files.file[0] : files.file;
+
+  if (tipo === "relato") {
+    const error = validarRelato(contenidoBruto) || (contieneVulgaridad(contenidoBruto) ? MENSAJE_RECHAZO : null);
+    // La certificación es obligatoria solo si hay imagen, igual que en las fotos.
+    const sinCertificar = archivo && campo("certifico") !== "true";
+    if (error || sinCertificar) {
+      if (archivo) await fs.unlink(archivo.filepath).catch(() => {});
+      return NextResponse.json(
+        { error: error || "Debes certificar que todas las personas de la foto son mayores de edad y han consentido." },
+        { status: 400 }
+      );
+    }
+
+    let nombreImagen = null;
+    if (archivo) {
+      const dirRelatos = directorioSubidasRelatos();
+      await fs.mkdir(dirRelatos, { recursive: true });
+      nombreImagen = `${uuidv4()}.webp`;
+      try {
+        await sharp(archivo.filepath)
+          .rotate()
+          .resize({ width: 1200, withoutEnlargement: true })
+          .webp({ quality: 80 })
+          .toFile(path.join(dirRelatos, nombreImagen));
+      } catch (err) {
+        console.error("Error al procesar la imagen del relato con sharp:", err);
+        return NextResponse.json({ error: "No se pudo procesar la imagen." }, { status: 400 });
+      } finally {
+        await fs.unlink(archivo.filepath).catch(() => {});
+      }
+    }
+
+    const { rows } = await query(
+      `INSERT INTO publicaciones (user_id, tipo, contenido, imagen) VALUES ($1, 'relato', $2, $3)
+       RETURNING id, tipo, contenido, imagen, created_at`,
+      [userId, contenidoBruto, nombreImagen]
+    );
+    const publicacion = rows[0];
+
+    // ponytail: Groq solo ve el arranque (ahorra tokens); subir si hace falta moderar el resto.
+    moderarConGroqEnSegundoPlano({
+      texto: contenidoBruto.slice(0, 3000),
+      tabla: "publicaciones",
+      id: publicacion.id,
+      endpoint: "/api/feed/publicaciones:relato",
+      userId,
+    }).catch((err) => console.error("Error en moderarConGroqEnSegundoPlano:", err));
+
+    return NextResponse.json({ publicacion });
+  }
 
   if (tipo === "texto") {
     if (archivo) await fs.unlink(archivo.filepath).catch(() => {});

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
 
 const GATE_COOKIE = "edad_confirmada";
-const PROTECTED_ROUTES = ["/mi-perfil", "/feed", "/mensajes", "/ajustes", "/amistades", "/visitas", "/notificaciones", "/buscar", "/grupos", "/eventos", "/anuncios", "/explorar", "/perfil", "/admin", "/clubs", "/likes", "/fotos", "/subir-foto"];
+const PROTECTED_ROUTES = ["/mi-perfil", "/feed", "/mensajes", "/ajustes", "/amistades", "/visitas", "/notificaciones", "/buscar", "/grupos", "/eventos", "/anuncios", "/explorar", "/perfil", "/admin", "/clubs", "/likes", "/fotos", "/subir-foto", "/relatos"];
 const PAGINA_SUBIDA = "/subir-foto";
 
 // Con el avatar exigido, un usuario sin foto de perfil approved solo puede

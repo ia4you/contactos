@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { query } from "@/lib/db";
+import { RELATO_EXTRACTO_SQL } from "@/lib/relatos";
 import { PUBLICACIONES_PERFIL_LIMITE as LIMITE } from "@/lib/constants";
 
 // /perfil/[nick] ya exige sesión vía middleware (está en PROTECTED_ROUTES),
@@ -27,7 +28,8 @@ export async function GET(req, { params }) {
   }
 
   const { rows } = await query(
-    `SELECT p.id, p.tipo, p.contenido, p.created_at, ph.filename AS photo_filename
+    `SELECT p.id, p.tipo, p.imagen, p.created_at, ph.filename AS photo_filename,
+            CASE WHEN p.tipo = 'relato' THEN left(p.contenido, ${RELATO_EXTRACTO_SQL}) ELSE p.contenido END AS contenido
        FROM publicaciones p
        LEFT JOIN photos ph ON ph.id = p.photo_id
       WHERE p.user_id = $1 AND p.deleted_at IS NULL AND p.visible_en_feed = true

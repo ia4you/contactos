@@ -240,20 +240,20 @@ export default async function PerfilPublico({ params }) {
             <h2 className="heading" style={{ fontSize: 22, color: "var(--text)" }}>
               Sus gustos
             </h2>
-            {Object.entries(gustosPorCategoria).map(([categoria, nombres]) => (
-              <div key={categoria} style={{ marginTop: 24 }}>
-                <p className="kicker" style={{ letterSpacing: "0.04em" }}>
-                  {categoria}
-                </p>
-                <div style={{ marginTop: 14, display: "flex", flexWrap: "wrap", gap: 10 }}>
-                  {nombres.map((nombre) => (
-                    <span key={nombre} className="fetiche-chip fetiche-chip--info">
-                      {nombre}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
+            <div className="gustos-grid">
+              {Object.entries(gustosPorCategoria).map(([categoria, nombres]) => (
+                <section key={categoria} className="gustos-tarjeta" aria-label={categoria}>
+                  <h3 className="heading gustos-tarjeta__titulo">{categoria}</h3>
+                  <div className="gustos-tarjeta__chips">
+                    {nombres.map((nombre) => (
+                      <span key={nombre} className="fetiche-chip fetiche-chip--info">
+                        {nombre}
+                      </span>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
           </div>
         )}
 

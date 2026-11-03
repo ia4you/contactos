@@ -2611,6 +2611,37 @@ button.fetiche-chip {
   cursor: default;
 }
 
+/* Gustos del perfil público: una tarjeta por categoría */
+.gustos-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+  align-items: start; /* cada tarjeta con su altura natural */
+}
+.gustos-tarjeta {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 20px 22px 22px;
+}
+.gustos-tarjeta__titulo {
+  font-size: var(--fs-18);
+  text-wrap: balance;
+}
+.gustos-tarjeta__chips {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* Dentro de la tarjeta --surface-2 casi no se distingue de --surface: velo claro y borde marcado. */
+.gustos-tarjeta .fetiche-chip--info {
+  background: var(--gold-tint);
+  border-color: var(--line-strong);
+}
+
 /* Rejillas de fotos: esquinas redondeadas */
 .fotos-grid > *,
 .fotos-grid-2a > *,

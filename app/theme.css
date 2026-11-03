@@ -336,6 +336,12 @@ textarea::placeholder {
   color: var(--text-secondary);
 }
 
+/* «Relato» activo en el composer: borde reforzado y fondo tenue, para no confundirlo con Publicar (relleno sólido). */
+.composer__relato[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold-tint);
+}
+
 .btn-peligro {
   border-color: var(--danger-border) !important;
   color: var(--danger) !important;

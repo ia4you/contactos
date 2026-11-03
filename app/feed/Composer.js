@@ -201,7 +201,7 @@ export function Composer({ usuario, avatarUrl, onPublicado, autoAbrir }) {
                   type="button"
                   onClick={() => setModoRelato((v) => !v)}
                   aria-pressed={modoRelato}
-                  className={modoRelato ? "btn-gold" : "btn-outline-gold"}
+                  className="btn-outline-gold composer__relato"
                 >
                   Relato
                 </button>

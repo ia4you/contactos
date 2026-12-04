@@ -35,19 +35,53 @@ export function Gorro() {
   );
 }
 
-const COLORES = ["#e0554a", "#e3b95c", "#4caf7d", "#5b9bd5"];
+// Guirnalda de abeto bajo la cabecera. Es un tramo de 96 px repetido; las
+// agujas se definen una vez y se reutilizan. No ocupa sitio ni captura clics.
+const punto = (t) => [120 * t, (1 - t) ** 2 * 10 + 2 * (1 - t) * t * 34 + t * t * 10];
+const AGUJAS = Array.from({ length: 26 }, (_, j) => {
+  const [x, y] = punto(j / 25);
+  const largo = 0.8 + (j % 3) * 0.2;
+  return [
+    [-9, 9, "#2f6b45"],
+    [8, 10, "#3d8457"],
+    [-3, -8, "#25573a"],
+    [7, -6, "#336f4a"],
+  ].map(([dx, dy, color], k) => (
+    <line key={`${j}-${k}`} x1={x} y1={y} x2={x + dx * largo} y2={y + dy} stroke={color} strokeWidth="1.8" strokeLinecap="round" />
+  ));
+});
+const LUCES = [0.2, 0.4, 0.6, 0.8].map((t, i) => {
+  const [x, y] = punto(t);
+  return [x, y + (i % 2 ? 4 : -1)];
+});
 
-// Guirnalda bajo la cabecera. No ocupa sitio (absoluta).
 export function Guirnalda() {
   if (!useNavidad()) return null;
   return (
     <div aria-hidden="true" className="guirnalda">
-      {Array.from({ length: 60 }, (_, i) => (
-        <span
-          key={i}
-          className="luz-navidad"
-          style={{ background: COLORES[i % COLORES.length], animationDelay: `${(i % 4) * 0.4}s` }}
-        />
+      <svg width="0" height="0" style={{ position: "absolute" }}>
+        <defs>
+          <g id="abeto">{AGUJAS}</g>
+        </defs>
+      </svg>
+      {Array.from({ length: 28 }, (_, n) => (
+        <svg key={n} viewBox="0 0 120 52" width="96" height="41.6" style={{ flexShrink: 0, overflow: "visible" }}>
+          <use href="#abeto" />
+          {LUCES.map(([x, y], i) => (
+            <g key={i} className="luz-navidad" style={{ animationDelay: `-${((n + i) % 5) * 0.5}s` }}>
+              <circle cx={x} cy={y} r="9" fill="#ffd98a" opacity="0.18" />
+              <circle cx={x} cy={y} r="5.5" fill="#ffd98a" opacity="0.35" />
+              <circle cx={x} cy={y} r="3" fill="#fff0c4" />
+            </g>
+          ))}
+          {n % 2 === 1 && (
+            <g>
+              <line x1="0" y1="10" x2="0" y2="28" stroke="#e3b95c" />
+              <circle cx="0" cy="36" r="9" fill="#b8323a" />
+              <circle cx="-3" cy="33" r="2.4" fill="#fff" opacity="0.6" />
+            </g>
+          )}
+        </svg>
       ))}
     </div>
   );

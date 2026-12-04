@@ -2939,22 +2939,12 @@ button.fetiche-chip {
   left: 0;
   right: 0;
   display: flex;
-  justify-content: space-between;
-  height: 12px;
   overflow: hidden;
-  padding: 0 4px;
   pointer-events: none;
-}
-.guirnalda .luz-navidad {
-  width: 6px;
-  height: 10px;
-  margin: 0 6px;
-  flex-shrink: 0;
-  border-radius: 2px 2px 6px 6px;
 }
 .saludo-navidad {
   margin: 0;
-  padding: 18px var(--gutter) 12px;
+  padding: 40px var(--gutter) 12px;
   background: var(--gold-tint);
   border-bottom: 1px solid var(--rule);
   color: var(--text);
@@ -2985,12 +2975,12 @@ button.fetiche-chip {
 }
 @keyframes parpadeo-luz {
   50% {
-    opacity: 0.35;
+    opacity: 0.3;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .luz-navidad {
-    animation: parpadeo-luz 1.8s ease-in-out infinite;
+    animation: parpadeo-luz 2.4s ease-in-out infinite;
   }
 }
 @media (prefers-reduced-motion: reduce) {

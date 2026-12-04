@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ISLANDS_SEO } from "../canarias/islasData";
 import { RegistroCTA } from "./RegistroCTA";
+import { Nieve, SaludoNavidad } from "./Navidad";
 
 // Server Component: el contenido de la landing va siempre en el HTML (SEO);
 // la puerta de edad se superpone encima desde app/page.js.
@@ -8,6 +9,8 @@ import { RegistroCTA } from "./RegistroCTA";
 export function Landing() {
   return (
     <main>
+      <SaludoNavidad />
+      <Nieve />
       {/* Hero */}
       <section className="hero">
         <div className="contenedor hero__grid">

@@ -1,5 +1,6 @@
 "use client";
 
+import { Guirnalda } from "./Navidad";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -363,6 +364,7 @@ export function Navbar() {
             </nav>
           )}
         </div>
+        <Guirnalda />
       </header>
       {autenticado && <NavInferior pathname={pathname} contadores={contadores} />}
     </>

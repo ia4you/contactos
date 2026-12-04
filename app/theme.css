@@ -2276,3 +2276,84 @@ button.fetiche-chip {
 .site-footer__enlace:hover {
   color: var(--gold);
 }
+
+/* ---------- Decoración navideña (app/components/Navidad.js) ---------- */
+
+.marca__imagen {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.gorro-navidad {
+  position: absolute;
+  left: -6%;
+  top: 6%;
+  width: 34%;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+.guirnalda {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  height: 12px;
+  overflow: hidden;
+  padding: 0 4px;
+  pointer-events: none;
+}
+.guirnalda .luz-navidad {
+  width: 6px;
+  height: 10px;
+  margin: 0 6px;
+  flex-shrink: 0;
+  border-radius: 2px 2px 6px 6px;
+}
+.saludo-navidad {
+  margin: 0;
+  padding: 18px var(--gutter) 12px;
+  background: var(--gold-tint);
+  border-bottom: 1px solid var(--rule);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-14);
+  text-align: center;
+}
+/* Por encima de la puerta de edad (z-index 1000), sin capturar clics. */
+.nieve {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  overflow: hidden;
+  pointer-events: none;
+}
+.copo {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: var(--cream);
+  opacity: 0.55;
+  animation: nevar linear infinite;
+}
+@keyframes nevar {
+  to {
+    transform: translate(24px, 105vh);
+  }
+}
+@keyframes parpadeo-luz {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .luz-navidad {
+    animation: parpadeo-luz 1.8s ease-in-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nieve {
+    display: none;
+  }
+}

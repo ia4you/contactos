@@ -2934,17 +2934,15 @@ button.fetiche-chip {
   pointer-events: none;
 }
 .guirnalda {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
   display: flex;
+  flex-shrink: 0;
+  height: 40px;
   overflow: hidden;
   pointer-events: none;
 }
 .saludo-navidad {
   margin: 0;
-  padding: 40px var(--gutter) 12px;
+  padding: 12px var(--gutter);
   background: var(--gold-tint);
   border-bottom: 1px solid var(--rule);
   color: var(--text);

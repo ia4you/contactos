@@ -366,8 +366,9 @@ export function Navbar() {
             </nav>
           )}
         </div>
-        <Guirnalda />
       </header>
+      {/* Fuera de la cabecera fija: ocupa su sitio y no tapa el contenido */}
+      <Guirnalda />
       {autenticado && <NavInferior pathname={pathname} contadores={contadores} />}
     </>
   );

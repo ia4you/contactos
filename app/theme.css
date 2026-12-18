@@ -1691,8 +1691,20 @@ button.fetiche-chip {
 .mensajes-layout {
   display: grid;
   grid-template-columns: 300px 1fr;
+  /* La fila no puede crecer más que el alto disponible: sin esto, en una
+     conversación larga el chat se estiraba hasta el alto de todos sus
+     mensajes, se salía de la página y el pie de la web quedaba encima de la
+     caja de escribir, que dejaba de responder al toque. */
+  grid-template-rows: minmax(0, 1fr);
   flex: 1;
   min-height: 0;
+}
+.mensajes-layout > .mensajes-sidebar,
+.mensajes-layout > .mensajes-chat {
+  min-height: 0;
+}
+.mensajes-chat {
+  overflow: hidden;
 }
 @media (max-width: 768px) {
   .mensajes-layout {

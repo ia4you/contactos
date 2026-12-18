@@ -38,6 +38,7 @@ export function PerfilCabecera({
   const [cargandoLike, setCargandoLike] = useState(false);
   const [cargandoAmistad, setCargandoAmistad] = useState(false);
   const [cargandoMensaje, setCargandoMensaje] = useState(false);
+  const [errorMensaje, setErrorMensaje] = useState("");
   const [corazonAnimado, setCorazonAnimado] = useState(false);
   const [menuAbierto, setMenuAbierto] = useState(false);
   const menuRef = useRef(null);
@@ -127,16 +128,26 @@ export function PerfilCabecera({
 
   async function enviarMensaje() {
     setCargandoMensaje(true);
-    const res = await fetch("/api/mensajes/iniciar", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ to_user_id: usuario.id }),
-    });
-    const data = await res.json().catch(() => null);
-    setCargandoMensaje(false);
-    if (res.ok && data?.conversacionId) {
-      router.push(`/mensajes?con=${data.conversacionId}`);
+    setErrorMensaje("");
+    let res = null;
+    let data = null;
+    try {
+      res = await fetch("/api/mensajes/iniciar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ to_user_id: usuario.id }),
+      });
+      data = await res.json().catch(() => null);
+    } catch {
+      res = null;
     }
+    setCargandoMensaje(false);
+    if (res?.ok && data?.conversacionId) {
+      router.push(`/mensajes?con=${data.conversacionId}`);
+      return;
+    }
+    // Antes el botón no hacía nada si el servidor lo rechazaba.
+    setErrorMensaje(data?.error || "No se pudo abrir el chat. Inténtalo de nuevo.");
   }
 
   const meta = [
@@ -249,6 +260,9 @@ export function PerfilCabecera({
                 </div>
               </div>
             </div>
+          )}
+          {!esPropio && errorMensaje && (
+            <p role="alert" style={{ marginTop: 10, fontFamily: "var(--font-body)", fontSize: 14, color: "var(--danger)" }}>{errorMensaje}</p>
           )}
         </div>
       </div>

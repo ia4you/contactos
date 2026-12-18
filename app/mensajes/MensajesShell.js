@@ -26,6 +26,7 @@ export function MensajesShell({ usuarioId }) {
   const [cargandoChat, setCargandoChat] = useState(false);
   const [texto, setTexto] = useState("");
   const [enviando, setEnviando] = useState(false);
+  const [errorEnvio, setErrorEnvio] = useState("");
   const scrollRef = useRef(null);
   const textareaRef = useRef(null);
 
@@ -94,14 +95,30 @@ export function MensajesShell({ usuarioId }) {
     const t = texto.trim();
     if (!t || !otro || enviando) return;
     setEnviando(true);
-    const res = await fetch("/api/mensajes", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ to_user_id: otro.id, texto: t }),
-    });
-    const data = await res.json().catch(() => null);
+    setErrorEnvio("");
+    let res;
+    let data = null;
+    try {
+      res = await fetch("/api/mensajes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ to_user_id: otro.id, texto: t }),
+      });
+      data = await res.json().catch(() => null);
+    } catch {
+      res = null;
+    }
     setEnviando(false);
-    if (!res.ok || !data) return;
+    // Si el servidor rechaza el mensaje (filtro de palabras, bloqueo, falta de
+    // foto de perfil...) se muestra el motivo; antes fallaba en silencio y el
+    // usuario creía que la web no funcionaba. El texto se conserva.
+    if (!res || !res.ok || !data?.mensaje) {
+      setErrorEnvio(
+        data?.error ||
+          (res ? "No se pudo enviar el mensaje. Inténtalo de nuevo." : "Sin conexión. Revisa tu internet e inténtalo de nuevo.")
+      );
+      return;
+    }
 
     setMensajes((prev) => [...prev, data.mensaje]);
     setTexto("");
@@ -408,13 +425,19 @@ export function MensajesShell({ usuarioId }) {
               )}
             </div>
 
-            <div style={{ display: "flex", gap: 10, padding: "16px 24px", borderTop: "1px solid var(--rule)" }}>
+            {errorEnvio && (
+              <p role="alert" style={{ margin: 0, padding: "12px 24px 0", borderTop: "1px solid var(--rule)", fontFamily: "var(--font-body)", fontSize: 14, color: "var(--danger)" }}>
+                {errorEnvio}
+              </p>
+            )}
+            <div style={{ display: "flex", gap: 10, padding: "16px 24px", borderTop: errorEnvio ? "none" : "1px solid var(--rule)" }}>
               <textarea
                 ref={textareaRef}
                 rows={1}
                 value={texto}
                 onChange={(e) => {
                   setTexto(e.target.value);
+                  if (errorEnvio) setErrorEnvio("");
                   ajustarAltura();
                 }}
                 onKeyDown={onKeyDown}

@@ -75,10 +75,20 @@ export async function GET(req) {
   if (Number.isFinite(edadMin)) agregar((n) => `date_part('year', age(u.her_birthdate)) >= $${n}`, edadMin);
   if (Number.isFinite(edadMax)) agregar((n) => `date_part('year', age(u.her_birthdate)) <= $${n}`, edadMax);
 
+  // Orden por defecto: rotación diaria. Primero los activos del último mes y
+  // después el resto, cada grupo barajado con una semilla que cambia cada día
+  // (fecha de Canarias). Durante el mismo día el orden es estable, así que la
+  // paginación no repite ni salta perfiles. u.id desempata por si acaso.
+  // Nota: se usa last_active (lo actualiza lib/auth.js en cada visita);
+  // last_seen no lo actualiza nadie y estaba vacío, por eso el orden anterior
+  // dependía en la práctica del orden de alta.
+  const rotacionSql = `(u.last_active >= now() - interval '30 days') IS TRUE DESC,
+       md5(u.id::text || to_char(now() AT TIME ZONE 'Atlantic/Canary', 'YYYY-MM-DD')),
+       u.id`;
   const ordenSql =
     orden === "gustos"
-      ? "gustos_comunes DESC, u.last_seen DESC NULLS LAST"
-      : "u.last_seen DESC NULLS LAST";
+      ? "gustos_comunes DESC, u.last_active DESC NULLS LAST, u.id"
+      : rotacionSql;
 
   const limiteIdx = valores.length + 1;
   const offsetIdx = valores.length + 2;

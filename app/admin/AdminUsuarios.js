@@ -50,19 +50,59 @@ export function AdminUsuarios() {
   const [usuarios, setUsuarios] = useState(null);
   const [dialogo, setDialogo] = useState(null); // { tipo: "suspender" | "eliminar", usuario }
   const [aviso, setAviso] = useState("");
+  const [busqueda, setBusqueda] = useState("");
+  const [busquedaAplicada, setBusquedaAplicada] = useState("");
+  const [hayMas, setHayMas] = useState(false);
+  const [cargandoMas, setCargandoMas] = useState(false);
 
-  function cargar(estado = filtro) {
-    fetch(`/api/admin/usuarios?estado=${estado}`)
-      .then((r) => r.json())
-      .then((d) => setUsuarios(d.usuarios || []))
-      .catch(() => setUsuarios([]));
+  function url(offset) {
+    const params = new URLSearchParams({ estado: filtro, offset: String(offset) });
+    if (busquedaAplicada) params.set("q", busquedaAplicada);
+    return `/api/admin/usuarios?${params}`;
   }
+
+  // Recarga desde el principio (cambio de filtro, búsqueda o tras una acción).
+  function cargar() {
+    fetch(url(0))
+      .then((r) => r.json())
+      .then((d) => {
+        setUsuarios(d.usuarios || []);
+        setHayMas(Boolean(d.hasMore));
+      })
+      .catch(() => {
+        setUsuarios([]);
+        setHayMas(false);
+      });
+  }
+
+  // Añade la siguiente tanda de 50 a la lista que ya se ve.
+  function cargarMas() {
+    if (!usuarios || cargandoMas) return;
+    setCargandoMas(true);
+    fetch(url(usuarios.length))
+      .then((r) => r.json())
+      .then((d) => {
+        setUsuarios((prev) => {
+          const vistos = new Set((prev || []).map((u) => u.id));
+          return [...(prev || []), ...(d.usuarios || []).filter((u) => !vistos.has(u.id))];
+        });
+        setHayMas(Boolean(d.hasMore));
+      })
+      .catch(() => setAviso("No se pudieron cargar más cuentas."))
+      .finally(() => setCargandoMas(false));
+  }
+
+  // Espera a que se deje de escribir (400 ms) antes de buscar.
+  useEffect(() => {
+    const t = setTimeout(() => setBusquedaAplicada(busqueda.trim()), 400);
+    return () => clearTimeout(t);
+  }, [busqueda]);
 
   useEffect(() => {
     setUsuarios(null);
-    cargar(filtro);
+    cargar();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filtro]);
+  }, [filtro, busquedaAplicada]);
 
   async function accion(url, opciones, textoOk) {
     const res = await fetch(url, opciones);
@@ -111,6 +151,20 @@ export function AdminUsuarios() {
         ))}
       </div>
 
+      <label style={{ display: "block", marginBottom: 20, maxWidth: 360 }}>
+        <span className="label-field">Buscar por nick</span>
+        <input
+          type="search"
+          value={busqueda}
+          onChange={(e) => setBusqueda(e.target.value)}
+          placeholder="Escribe parte del nick…"
+          className="input-field"
+          autoComplete="off"
+          spellCheck={false}
+          maxLength={50}
+        />
+      </label>
+
       {aviso && (
         <p role="status" style={{ marginBottom: 16, fontFamily: "var(--font-body)", fontSize: 14, color: "var(--text-secondary)" }}>
           {aviso}
@@ -120,13 +174,15 @@ export function AdminUsuarios() {
       {usuarios === null ? (
         <p style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "var(--text-muted)" }}>Cargando…</p>
       ) : usuarios.length === 0 ? (
-        <p style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "var(--text-muted)" }}>No hay cuentas en este filtro.</p>
+        <p style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "var(--text-muted)" }}>
+          {busquedaAplicada ? `No hay cuentas cuyo nick contenga «${busquedaAplicada}» en este filtro.` : "No hay cuentas en este filtro."}
+        </p>
       ) : (
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--font-body)", fontSize: 14 }}>
             <thead>
               <tr style={{ borderBottom: "1px solid var(--rule)" }}>
-                {["Nick", "Isla", "Tipo", "Alta", "Última act.", "Fotos", "Estado", "Acciones"].map((h) => (
+                {["Nick", "Isla", "Tipo", "Alta", "Última act.", "Fotos", "Foto perfil", "Estado", "Acciones"].map((h) => (
                   <th key={h} style={{ textAlign: "left", padding: "10px 12px", color: "var(--text-muted)", fontSize: 12, letterSpacing: "0.04em" }}>
                     {h}
                   </th>
@@ -144,6 +200,9 @@ export function AdminUsuarios() {
                     <td style={estiloCelda}>{tiempoRelativo(u.created_at)}</td>
                     <td style={estiloCelda}>{u.last_active ? tiempoRelativo(u.last_active) : "—"}</td>
                     <td style={estiloCelda}>{u.fotos_count}</td>
+                    <td style={estiloCelda}>
+                      {u.tiene_avatar ? "Sí" : <span style={{ color: "var(--danger)" }}>No</span>}
+                    </td>
                     <td style={estiloCelda}>
                       <Estado u={u} />
                     </td>
@@ -174,6 +233,14 @@ export function AdminUsuarios() {
               })}
             </tbody>
           </table>
+          <div style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 12, fontFamily: "var(--font-body)", fontSize: 13, color: "var(--text-muted)" }}>
+            <span>{usuarios.length} {usuarios.length === 1 ? "cuenta" : "cuentas"} mostradas</span>
+            {hayMas && (
+              <button type="button" onClick={cargarMas} disabled={cargandoMas} className="btn-outline-gold" style={estiloBoton}>
+                {cargandoMas ? "Cargando…" : "Cargar más"}
+              </button>
+            )}
+          </div>
         </div>
       )}
 

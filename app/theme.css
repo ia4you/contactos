@@ -1714,6 +1714,13 @@ button.fetiche-chip {
     display: flex;
     flex-direction: column;
   }
+  /* Ahora que la barra lateral tiene alto limitado (min-height: 0), sus
+     hijos no deben encogerse para caber: si no, el buscador y los botones
+     Todas/No leídas se aplastaban y la lista se montaba encima. La barra
+     hace scroll en su lugar. */
+  .mensajes-layout .mensajes-sidebar > * {
+    flex-shrink: 0;
+  }
   .mensajes-layout.chat-abierto .mensajes-sidebar {
     display: none;
   }

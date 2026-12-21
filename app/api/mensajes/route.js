@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { crearNotificacion } from "@/lib/notificaciones";
+import { avisarMensajePorEmail } from "@/lib/avisoMensaje";
 import { contieneVulgaridad, MENSAJE_RECHAZO } from "@/lib/filtroVulgar";
 
 export async function GET() {
@@ -79,6 +80,9 @@ export async function POST(req) {
 
   await query(`UPDATE conversaciones SET last_message_at = now() WHERE id = $1`, [conversacionId]);
   await crearNotificacion(toUserId, "mensaje", meId, mensaje.id);
+  // Aviso por email (con límites anti-spam). Sin await: no retrasa la respuesta
+  // y un fallo del correo no afecta al envío del mensaje.
+  avisarMensajePorEmail({ toUserId, fromUserId: meId, conversacionId });
 
   // Auto-reply de perfiles demo DESACTIVADO PERMANENTEMENTE (2026-09-19):
   // el bot (lib/demoReply.js, vía Groq) coordinaba encuentros reales
